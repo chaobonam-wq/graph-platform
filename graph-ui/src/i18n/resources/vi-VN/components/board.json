@@ -1,0 +1,14 @@
+{
+    "Topbar": {
+        "super_admin": "Quản trị hệ thống",
+        "user_menu": "Mở menu tài khoản của {{name}}",
+        "exit": {
+            "name": "Đăng xuất",
+            "success": "Đã đăng xuất"
+        }
+    },
+    "selector": {
+        "placeholder": "Hãy chọn",
+        "select_icon": "Chọn biểu tượng"
+    }
+}

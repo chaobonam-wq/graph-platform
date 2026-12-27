@@ -1,0 +1,29 @@
+.picture {
+    position: relative;
+    height: 320px;
+    border: 1px solid var(--workbench-color-border);
+    border-radius: var(--workbench-radius);
+    overflow: hidden;
+
+    &:hover .hint {
+        opacity: 1;
+    }
+}
+
+.hint {
+    position: absolute;
+    right: 12px;
+    bottom: 8px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: rgb(255 255 255 / 85%);
+    color: var(--workbench-color-text-secondary);
+    font-size: 12px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.tall {
+    height: 520px;
+}

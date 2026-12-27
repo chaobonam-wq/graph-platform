@@ -1,0 +1,168 @@
+.flow {
+    margin: 16px 0 32px;
+
+    h4,
+    p {
+        margin: 0;
+    }
+
+    .place h3 {
+        margin: 0;
+        font-size: 16px;
+    }
+
+    .sheet td,
+    .sheet th {
+        padding: 4px 8px 4px 6px;
+        border-width: 0 0 1px;
+        font-size: 13px;
+        line-height: 1.45;
+    }
+
+    /* Ngày và mã không được gãy làm hai dòng. */
+    .sheet .short {
+        white-space: nowrap;
+    }
+
+    .sheet th {
+        background: none;
+        color: var(--workbench-color-text-secondary);
+        font-weight: 500;
+    }
+}
+
+.parts {
+    margin-bottom: 12px;
+    overflow-x: auto;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin-bottom: 12px;
+    color: var(--workbench-color-text-secondary);
+    font-size: 14px;
+
+    label {
+        margin-left: auto;
+        cursor: pointer;
+    }
+}
+
+/* Chừa sẵn chỗ, để lời dài ngắn khác nhau không làm nút và các bảng nhảy lên nhảy xuống. */
+.says {
+    min-height: 150px;
+    padding: 16px 20px;
+    border-radius: 12px;
+    background: var(--workbench-color-brand-soft);
+
+    strong {
+        display: block;
+        margin-bottom: 4px;
+        font-size: 17px;
+    }
+
+    p + p {
+        margin-top: 6px;
+    }
+}
+
+.legend {
+    padding: 12px 0;
+    color: var(--workbench-color-text-secondary);
+    font-size: 13px;
+
+    i {
+        display: inline-block;
+        width: 14px;
+        height: 14px;
+        border-radius: 4px;
+        vertical-align: -2px;
+
+        &:not(:first-child) {
+            margin-left: 16px;
+        }
+    }
+}
+
+.places {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 16px;
+    align-items: start;
+}
+
+.place {
+    min-width: 0;
+    padding: 14px 16px;
+    border: 1px solid var(--workbench-color-border);
+    border-radius: 12px;
+
+    > p {
+        color: var(--workbench-color-text-secondary);
+        font-size: 13px;
+    }
+}
+
+.closed {
+    min-width: 0;
+    padding: 10px 16px;
+    border: 1px dashed var(--workbench-color-border);
+    border-radius: 12px;
+    color: var(--workbench-color-text-secondary);
+    font-size: 13px;
+
+    summary {
+        cursor: pointer;
+        font-weight: 600;
+    }
+}
+
+.sheet {
+    margin-top: 12px;
+    overflow-x: auto;
+
+    h4 {
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    > p {
+        padding: 4px 0;
+        color: var(--workbench-color-text-secondary);
+        font-size: 13px;
+    }
+}
+
+.key {
+    font-family: Consolas, 'Cascadia Mono', monospace;
+    font-size: 12px;
+    white-space: nowrap;
+
+    span + span::before {
+        margin: 0 5px;
+        color: var(--workbench-color-text-secondary);
+        content: '›';
+    }
+}
+
+.value {
+    display: inline-block;
+    margin-right: 10px;
+}
+
+/* Nền nhạt cố định nên chữ cũng phải cố định, không theo nền tối của ứng dụng. */
+.new,
+.read {
+    color: #1d2733;
+}
+
+.new {
+    background: #d5f2dd;
+}
+
+.read {
+    background: #ffeeb0;
+}

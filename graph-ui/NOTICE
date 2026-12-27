@@ -1,0 +1,26 @@
+Apache HugeGraph
+Copyright 2022-2026 The Apache Software Foundation
+
+This product includes software developed at
+The Apache Software Foundation (http://www.apache.org/).
+
+The initial codebase was donated to the ASF by HugeGraph Authors, copyright 2017-2021.
+
+--------------------------------------------------------------------------------
+
+This directory is a modified copy of the Hubble frontend from Apache HugeGraph.
+Files under src/, public/, scripts/ and the project configuration were changed in
+December 2026: a Vietnamese translation was added, the Chinese one was removed,
+the names and logo were replaced, the graph page, the schema forms and the
+element editor were changed, and features that the new server does not provide
+were taken out. The page frame (top bar, side menu, logo), the home, search,
+profile and sign-in pages, the colours, the font and the look of the 2D and 3D
+graph pictures were replaced. Files that keep the Apache licence header come from
+Hubble, changed or not; files without it were written for this project.
+The server that this frontend talks to is a separate work.
+
+--------------------------------------------------------------------------------
+
+The build contains the font Be Vietnam Pro, copyright 2021 The Be Vietnam Pro
+Project Authors (https://github.com/bettergui/BeVietnamPro), under the SIL Open
+Font License 1.1 (https://openfontlicense.org).

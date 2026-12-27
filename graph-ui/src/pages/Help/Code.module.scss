@@ -1,0 +1,42 @@
+/* Màu đậm vừa phải, đọc được trên nền xám nhạt của khối mã. */
+
+.numbered {
+    display: flex;
+    gap: 16px;
+}
+
+/* Số dòng đứng yên khi cuộn ngang, và không bị chép theo khi bôi đen đoạn mã. */
+.lines {
+    position: sticky;
+    left: -16px;
+    flex: none;
+    padding: 0 8px 0 16px;
+    margin-left: -16px;
+    border-right: 1px solid var(--workbench-color-border);
+    background: var(--workbench-color-canvas);
+    color: var(--workbench-color-text-secondary);
+    text-align: right;
+    user-select: none;
+}
+
+.comment {
+    color: #5b6f73;
+    font-style: italic;
+}
+
+.string {
+    color: #1d6b34;
+}
+
+.word {
+    color: #7a2e8e;
+    font-weight: 600;
+}
+
+.mark {
+    color: #8a5300;
+}
+
+.number {
+    color: #1f55b5;
+}

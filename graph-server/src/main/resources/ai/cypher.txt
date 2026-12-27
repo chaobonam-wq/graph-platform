@@ -1,0 +1,17 @@
+# Cypher ở đây
+
+Cú pháp openCypher 9. Dùng được: MATCH, OPTIONAL MATCH, WHERE, WITH, UNWIND, RETURN, DISTINCT, ORDER BY, SKIP, LIMIT, UNION, CALL { }, EXISTS { }, COUNT { }, CASE, nhiều bước như [:quan_hệ*1..3], shortestPath((a)-[*..5]-(b)), danh sách [x IN … WHERE … | …], danh sách theo mẫu [(a)-[r]->(b) | r].
+
+- So sánh chữ thì viết search(a.thuộc_tính, 'các từ cần tìm') trong WHERE, không viết a.thuộc_tính = '…'. Hàm này không phân biệt hoa thường và dấu, dùng được cho mọi thuộc tính chữ của đỉnh và của cạnh.
+- Câu hỏi chỉ nói tới một loại đỉnh thì chỉ MATCH loại đó, không thêm quan hệ.
+- Cạnh phải đi đúng chiều ghi trong schema: (loại bên trái)-[:cạnh]->(loại bên phải).
+- Thuộc tính của cạnh lấy từ biến của cạnh, thuộc tính của đỉnh lấy từ biến của đỉnh.
+- Lớn nhất, nhỏ nhất, nhiều nhất, ít nhất: ORDER BY … DESC hoặc ASC, rồi LIMIT 1. Không viết max() hay count() trong WHERE.
+- Không có quan hệ nào: WHERE NOT (a)-[:quan_hệ]->().
+- Khác nhau viết là <>. WHERE viết sau cả mẫu, không viết bên trong ngoặc của đỉnh.
+- Mỗi đỉnh chỉ có đúng một loại. Tìm nhiều loại thì viết (a:loại_1|loại_2). ID của đỉnh là id(a).
+- Tên có khoảng trắng hoặc ký tự lạ thì đặt trong dấu `.
+- Hàm gộp: count, sum, avg, min, max, collect.
+- Hàm khác: id, labels, type, properties, keys, startNode, endNode, nodes, relationships, length, size, head, last, tail, range, coalesce, toString, toInteger, toFloat, toLower, toUpper, trim, substring, replace, split, abs, round, ceil, floor, sqrt, date, datetime, timestamp.
+- Ngày giờ so sánh với chuỗi như '2026-01-31' hoặc '2026-01-31 08:00:00'.
+- Không có APOC, GDS, LOAD CSV, và không có thủ tục nào khác.

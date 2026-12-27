@@ -1,0 +1,129 @@
+.connect {
+    max-width: 760px;
+}
+
+.step {
+    scroll-margin-top: 80px;
+}
+
+.done {
+    color: #389e0d;
+}
+
+.tables {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 8px 16px;
+    max-height: 320px;
+    overflow: auto;
+    padding: 12px 16px;
+    border: 1px solid var(--workbench-color-border);
+    border-radius: var(--workbench-radius-lg);
+}
+
+.bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 12px;
+
+    :global(.ant-input-affix-wrapper) {
+        width: 260px;
+    }
+}
+
+.go {
+    margin-top: 16px;
+}
+
+.use {
+    width: 180px;
+}
+
+.link {
+    margin: 2px 0 2px 8px;
+}
+
+.mark {
+    margin-left: 8px;
+    color: #ad6800;
+}
+
+.warning {
+    margin: 0;
+    color: #ad6800;
+}
+
+.problem {
+    margin-bottom: 8px;
+}
+
+.details {
+    padding: 4px 8px;
+
+    .warning {
+        margin-bottom: 8px;
+    }
+
+    small {
+        color: var(--workbench-color-text-secondary);
+    }
+}
+
+.relation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 8px;
+
+    :global(.ant-input) {
+        width: 200px;
+    }
+
+    :global(.ant-checkbox-wrapper) {
+        min-width: 160px;
+    }
+}
+
+.keys {
+    min-width: 320px;
+}
+
+.files {
+    max-width: 760px;
+    margin-top: 16px;
+}
+
+.name {
+    max-width: 360px;
+    margin-top: 16px;
+}
+
+.progress {
+    max-width: 640px;
+}
+
+.reads {
+    margin-left: 12px;
+}
+
+.display {
+    max-width: 320px;
+}
+
+.add {
+    padding-left: 0;
+}
+
+.adding {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+
+    :global(.ant-select) {
+        min-width: 200px;
+    }
+}

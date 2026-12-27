@@ -1,0 +1,75 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  server:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        database: [h2, postgresql]
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_DB: graph
+          POSTGRES_USER: graph
+          POSTGRES_PASSWORD: graph
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 25
+          cache: maven
+      - name: Dùng PostgreSQL
+        if: matrix.database == 'postgresql'
+        run: |
+          {
+            echo 'GRAPH_TEST_DB_URL=jdbc:postgresql://localhost:5432/graph?currentSchema=s${random.int[100000,999999]}'
+            echo 'GRAPH_TEST_DB_USERNAME=graph'
+            echo 'GRAPH_TEST_DB_PASSWORD=graph'
+            echo 'GRAPH_TEST_POSTGRES=127.0.0.1:5432/graph/graph'
+            echo 'GRAPH_TEST_POSTGRES_PASSWORD=graph'
+            echo 'GRAPH_TEST_DB_INIT=do $$ begin execute $q$create schema if not exists $q$ || current_setting($q$search_path$q$); exception when unique_violation or duplicate_schema then null; end $$'
+          } >> "$GITHUB_ENV"
+      - run: mvn -B verify
+        working-directory: graph-server
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: server-${{ matrix.database }}
+          path: |
+            graph-server/target/surefire-reports
+            graph-server/target/site/jacoco
+            graph-server/target/classes/META-INF/sbom
+  ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: graph-ui
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: graph-ui/package.json
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: graph-ui/.node-version
+          cache: pnpm
+          cache-dependency-path: graph-ui/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm test:ci
+      - run: pnpm build

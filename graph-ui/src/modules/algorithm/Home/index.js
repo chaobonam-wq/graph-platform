@@ -1,0 +1,510 @@
+/*
+ *
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements. See the NOTICE file distributed with this
+ * work for additional information regarding copyright ownership. The ASF
+ * licenses this file to You under the Apache License, Version 2.0 (the
+ * "License"); you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+ * License for the specific language governing permissions and limitations
+ * under the License.
+ */
+
+import {useCallback, useState, useEffect, useContext, useRef, useMemo, useLayoutEffect} from 'react';
+import AlgorithmFormHome from '../algorithmsForm/Home';
+import GraphResult from '../GraphResult/Home';
+import LogsDetail from '../LogsDetail/Home';
+import GraphAnalysisContext from '../../Context';
+import {GRAPH_STATUS, PANEL_TYPE, GRAPH_RENDER_MODE} from '../../../utils/config/constants';
+import * as api from '../../../api';
+import {readEnds} from '../GraphResult/Scores/scores';
+import OlapResult from '../olap/OlapResult';
+import {toGraphCounts} from '../../../utils/graph/graphStatistics';
+import {USER_CHANGE_EVENT} from '../../../utils/auth/user';
+import {plainNumbers} from '../../../utils/format/plainNumbers';
+import {saveAlgorithmForm} from '../algorithmsForm/algorithmFormPersistence';
+import {explain} from '../algorithmsForm/request';
+import {readRun, toValues} from '../algorithmsForm/runText';
+import {useTranslation} from 'react-i18next';
+import {message} from 'antd';
+import _ from 'lodash';
+import c from './index.module.scss';
+
+const AlgorithmHome = ({initialEngine = 'oltp', initialTask}) => {
+    const {STANDBY, LOADING, SUCCESS, FAILED} = GRAPH_STATUS;
+    const {CLOSED} = PANEL_TYPE;
+    const {CANVAS2D} = GRAPH_RENDER_MODE;
+    const defaultPageParams = {page: 1, pageSize: 10};
+    const TYPE  = {GREMLIN: '0', ALGORITHM: '1', CYPHER: '2'};
+
+    const {t} = useTranslation();
+    const {graphSpace, graph} = useContext(GraphAnalysisContext);
+    const [engine, setEngine] = useState(initialEngine);
+    // Lần chạy trên toàn đồ thị đang xem; để trống là lần mới nhất.
+    const [olapTask, setOlapTask] = useState(initialTask);
+
+    const [metaDataState, setMetaDataState] = useState();
+    const [propertyKeysState, setPropertyKeysState] = useState();
+    const [graphNums, setGraphNums] = useState({vertexCount: -1, edgeCount: -1});
+    const [identityVersion, setIdentityVersion] = useState(0);
+    const [queryStatus, setQueryStatus] = useState(STANDBY);
+    const [queryMessage, setQueryMessage] = useState();
+    const [queryResult, setQueryResult] = useState();
+    const [graphOptions, setGraphOptions] = useState();
+    const [panelType, setPanelType] = useState(CLOSED);
+    const [algorithmOnCanvas, setAlgorithmOnCanvas] = useState();
+    const [pageExecute, setExecutePage] = useState(defaultPageParams.page);
+    const [pageFavorite, setFavoritePage] = useState(defaultPageParams.page);
+    const [pageSize, setPageSize] = useState(defaultPageParams.pageSize);
+    const [executionLogsLoading, setExecutionLogsLoading] = useState(false);
+    const [favoriteQueriesLoading, setFavoriteQueriesLoading] = useState(false);
+    const [executionLogsError, setExecutionLogsError] = useState(false);
+    const [favoriteQueriesError, setFavoriteQueriesError] = useState(false);
+    const [favorSearch, setFavorSearch] = useState();
+    const [sortMode, setSortMode] = useState();
+    const [favoriteQueriesData, setFavoriteQueriesData] = useState({});
+    const [executionLogsData, setExecutionLogsData] = useState({});
+    const [reopened, setReopened] = useState();
+    const [graphRenderMode, setGraphRenderMode] = useState(CANVAS2D);
+    const executionLogsRequest = useRef(null);
+    const favoriteQueriesRequest = useRef(null);
+    const graphNumsRequest = useRef(null);
+    const algorithmRequest = useRef(null);
+    const graphNumsScope = useMemo(() => ({graphSpace, graph, identityVersion}), [graphSpace, graph, identityVersion]);
+    const metaData = metaDataState?.owner === graphNumsScope ? metaDataState.data : undefined;
+    const propertyKeysRecords = propertyKeysState?.owner === graphNumsScope ? propertyKeysState.records : undefined;
+    // Các tên để chọn trong ô nhập tham số.
+    const schema = useMemo(() => ({
+        vertex: metaData?.vertexMeta, edge: metaData?.edgeMeta, property: propertyKeysRecords,
+    }), [metaData, propertyKeysRecords]);
+    const metaDataRequest = useRef(null);
+    const propertyKeysRequest = useRef(null);
+    const graphNumsOwner = useRef(null);
+    useLayoutEffect(() => {
+        graphNumsOwner.current = graphNumsScope;
+        metaDataRequest.current = null;
+        propertyKeysRequest.current = null;
+        algorithmRequest.current = null;
+        return () => {
+            graphNumsOwner.current = null;
+            metaDataRequest.current = null;
+            propertyKeysRequest.current = null;
+            algorithmRequest.current = null;
+        };
+    }, [graphNumsScope]);
+
+    useEffect(() => {
+        const resetIdentity = () => {
+            graphNumsRequest.current = null;
+            graphNumsOwner.current = null;
+            metaDataRequest.current = null;
+            propertyKeysRequest.current = null;
+            algorithmRequest.current = null;
+            setQueryStatus(STANDBY);
+            setQueryMessage();
+            setQueryResult({});
+            setPanelType(CLOSED);
+            setGraphNums({vertexCount: -1, edgeCount: -1});
+            setIdentityVersion(previous => previous + 1);
+        };
+        window.addEventListener(USER_CHANGE_EVENT, resetIdentity);
+        return () => window.removeEventListener(USER_CHANGE_EVENT, resetIdentity);
+    }, [CLOSED, STANDBY]);
+
+    useEffect(() => () => {
+        executionLogsRequest.current = null;
+        favoriteQueriesRequest.current = null;
+        graphNumsRequest.current = null;
+    }, []);
+
+    const initQueryResult = useCallback(
+        () => {
+            setQueryStatus(STANDBY);
+            setQueryMessage();
+            setQueryResult({});
+            setPanelType(CLOSED);
+        },
+        [CLOSED, STANDBY]
+    );
+
+    const previousScope = useRef(graphNumsScope);
+    useLayoutEffect(() => {
+        if (previousScope.current === graphNumsScope) return;
+        // Lúc đầu chưa biết đồ thị nào nên phải giữ lại lần chạy ghi trên địa chỉ.
+        if (previousScope.current.graph) setOlapTask();
+        previousScope.current = graphNumsScope;
+        algorithmRequest.current = null;
+        setAlgorithmOnCanvas();
+        initQueryResult();
+    }, [graphNumsScope, initQueryResult]);
+
+    const getMetaData = useCallback(
+        async () => {
+            if (graphNumsOwner.current !== graphNumsScope || !graphSpace || !graph) return;
+            const request = Symbol('schema-metadata');
+            metaDataRequest.current = request;
+            const isCurrent = () => graphNumsOwner.current === graphNumsScope && metaDataRequest.current === request;
+            try {
+                const edgeResponse = await api.manage.getMetaEdgeList(graphSpace, graph, {page_size: -1});
+                if (!isCurrent()) return;
+                const vertexResponse = await api.manage.getMetaVertexList(graphSpace, graph, {page_size: -1});
+                if (!isCurrent()) return;
+                setMetaDataState({
+                    owner: graphNumsScope,
+                    data: {
+                        edgeMeta: edgeResponse?.status === 200 ? edgeResponse.data?.records : undefined,
+                        vertexMeta: vertexResponse?.status === 200 ? vertexResponse.data?.records : undefined,
+                    },
+                });
+            } catch {
+                if (isCurrent()) setMetaDataState();
+            }
+        },
+        [graph, graphSpace, graphNumsScope]
+    );
+
+    const getPropertykeys = useCallback(
+        async () => {
+            if (graphNumsOwner.current !== graphNumsScope || !graphSpace || !graph) return;
+            const request = Symbol('schema-property-keys');
+            propertyKeysRequest.current = request;
+            const isCurrent = () => graphNumsOwner.current === graphNumsScope && propertyKeysRequest.current === request;
+            try {
+                const response = await api.manage.getMetaPropertyList(graphSpace, graph, {page_size: -1});
+                if (!isCurrent()) return;
+                setPropertyKeysState(response?.status === 200 ? {
+                    owner: graphNumsScope,
+                    records: response.data?.records ?? [],
+                } : undefined);
+            } catch {
+                if (isCurrent()) setPropertyKeysState();
+            }
+        },
+        [graph, graphSpace, graphNumsScope]
+    );
+
+    const getGraphNumsInfo = useCallback(
+        async () => {
+            if (graphNumsOwner.current !== graphNumsScope || !graphSpace || !graph) return {status: 'disposed'};
+            const request = Symbol('algorithm-graph-counts');
+            graphNumsRequest.current = request;
+            let response;
+            try {
+                response = await api.analysis.getGraphData(graphSpace, graph, {suppressBusinessErrorToast: true});
+            } catch {
+                response = null;
+            }
+            if (graphNumsOwner.current !== graphNumsScope || graphNumsRequest.current !== request) {
+                return {status: 'superseded'};
+            }
+            if (response?.status !== 200) {
+                setGraphNums({vertexCount: null, edgeCount: null});
+                return {status: 'unavailable'};
+            }
+            setGraphNums(toGraphCounts(response.data));
+            return {status: 'refreshed'};
+        },
+        [graph, graphSpace, graphNumsScope]
+    );
+
+    useEffect(() => {
+        graphNumsRequest.current = null;
+        setGraphNums({vertexCount: -1, edgeCount: -1});
+        void getGraphNumsInfo();
+    }, [getGraphNumsInfo]);
+
+    const getFavoriteQueriesList = useCallback(
+        async () => {
+            if (!graphSpace || !graph) {
+                favoriteQueriesRequest.current = null;
+                setFavoriteQueriesLoading(false);
+                setFavoriteQueriesError(false);
+                setFavoriteQueriesData({});
+                return;
+            }
+            const request = Symbol('algorithm-favorites');
+            favoriteQueriesRequest.current = request;
+            const params = {
+                'page_size': pageSize,
+                'page_no': pageFavorite,
+                'content': favorSearch,
+                'time_order': sortMode,
+                'type': 'ALGORITHM',
+            };
+            setFavoriteQueriesLoading(true);
+            setFavoriteQueriesError(false);
+            setFavoriteQueriesData({});
+            try {
+                const response = await api.analysis.fetchFavoriteQueries(
+                    graphSpace, graph, params
+                );
+                if (favoriteQueriesRequest.current !== request) {
+                    return;
+                }
+                const {status, data} = response || {};
+                if (status !== 200) {
+                    throw new Error('algorithm favorites unavailable');
+                }
+                setFavoriteQueriesData({
+                    page: pageFavorite,
+                    records: data?.records ?? [],
+                    total: data?.total ?? 0,
+                });
+            }
+            catch {
+                if (favoriteQueriesRequest.current === request) {
+                    setFavoriteQueriesError(true);
+                }
+            }
+            finally {
+                if (favoriteQueriesRequest.current === request) {
+                    setFavoriteQueriesLoading(false);
+                }
+            }
+        },
+        [favorSearch, graph, graphSpace, pageFavorite, pageSize, sortMode]
+    );
+
+    const getExecutionLogsList = useCallback(
+        async () => {
+            if (!graphSpace || !graph) {
+                executionLogsRequest.current = null;
+                setExecutionLogsLoading(false);
+                setExecutionLogsError(false);
+                setExecutionLogsData({});
+                return;
+            }
+            const request = Symbol('algorithm-logs');
+            executionLogsRequest.current = request;
+            const params = {'page_size': pageSize, 'page_no': pageExecute, 'type': TYPE.ALGORITHM};
+            setExecutionLogsLoading(true);
+            setExecutionLogsError(false);
+            setExecutionLogsData({});
+            try {
+                const response = await api.analysis.getExecutionLogs(
+                    graphSpace, graph, params
+                );
+                if (executionLogsRequest.current !== request) {
+                    return;
+                }
+                const {status, data} = response || {};
+                if (status !== 200) {
+                    throw new Error('algorithm logs unavailable');
+                }
+                setExecutionLogsData({
+                    records: data?.records ?? [],
+                    total: data?.total ?? 0,
+                });
+            }
+            catch {
+                if (executionLogsRequest.current === request) {
+                    setExecutionLogsError(true);
+                }
+            }
+            finally {
+                if (executionLogsRequest.current === request) {
+                    setExecutionLogsLoading(false);
+                }
+            }
+        },
+        [TYPE.ALGORITHM, graph, graphSpace, pageExecute, pageSize]
+    );
+
+    const onFavoriteRefresh = useCallback(() => {
+        getFavoriteQueriesList();
+    }, [getFavoriteQueriesList]);
+
+    const retryExecutionLogs = useCallback(() => {
+        getExecutionLogsList();
+    }, [getExecutionLogsList]);
+
+    const retryFavoriteQueries = useCallback(() => {
+        getFavoriteQueriesList();
+    }, [getFavoriteQueriesList]);
+
+    useEffect(
+        () => {
+            getExecutionLogsList();
+            getFavoriteQueriesList();
+        },
+        [getExecutionLogsList, getFavoriteQueriesList]
+    );
+
+    useEffect(
+        () => {
+            if (pageFavorite > 1
+                && favoriteQueriesData.page === pageFavorite
+                && !favoriteQueriesLoading
+                && !favoriteQueriesError
+                && Array.isArray(favoriteQueriesData.records)
+                && _.isEmpty(favoriteQueriesData.records)) {
+                setFavoritePage(pageFavorite - 1);
+            }
+        },
+        [favoriteQueriesData, favoriteQueriesError, favoriteQueriesLoading,
+            pageFavorite, pageSize]
+    );
+
+    const onResetPage = useCallback(
+        () => {
+            setExecutePage(defaultPageParams.page);
+            setFavoritePage(defaultPageParams.page);
+        }, [defaultPageParams.page]
+    );
+
+    useEffect(() => {
+        if (graphSpace && graph) {
+            getMetaData();
+            getPropertykeys();
+        }
+        initQueryResult();
+        onResetPage();
+    }, [graph, graphSpace, identityVersion, getMetaData, getPropertykeys, initQueryResult, onResetPage]);
+
+
+    // Chỉ lần gửi mới nhất mới được đổi kết quả đang hiện.
+    const beginSubmission = useCallback(applyResult => {
+        if (graphNumsOwner.current !== graphNumsScope) return () => false;
+        const request = Symbol('algorithm-execution');
+        algorithmRequest.current = request;
+        return (...args) => {
+            if (graphNumsOwner.current !== graphNumsScope || algorithmRequest.current !== request) return false;
+            applyResult(...args);
+            return true;
+        };
+    }, [graphNumsScope]);
+
+    const runLocal = useCallback(async (algorithm, params) => {
+        const {name, layout} = algorithm;
+        const complete = beginSubmission((status, data, message, options) => {
+            setPanelType(CLOSED);
+            setGraphRenderMode(CANVAS2D);
+            setQueryStatus(status);
+            setQueryResult(data);
+            setQueryMessage(message);
+            if (options) setGraphOptions(options);
+        });
+        complete(LOADING);
+        setAlgorithmOnCanvas(name);
+        const {status, data, message} = await api.analysis.runOltp(graphSpace, graph, name, params) || {};
+        const numbers = plainNumbers(_.omit(data, 'graph_view'));
+        const isCurrent = status === 200
+            ? complete(SUCCESS, data.graph_view, message, {layout, result: numbers, ...readEnds(numbers, params, data.graph_view)})
+            : complete(FAILED, {}, explain(message, algorithm, t));
+        if (isCurrent) getExecutionLogsList();
+    }, [CANVAS2D, CLOSED, FAILED, LOADING, SUCCESS, beginSubmission, getExecutionLogsList, graph, graphSpace, t]);
+
+    const runGlobal = useCallback(async (algorithm, params) => {
+        const response = await api.analysis.runOlap(graphSpace, graph, algorithm.name, params);
+        if (graphNumsOwner.current !== graphNumsScope) return;
+        if (response?.status === 200) setOlapTask(response.data.task_id);
+        else message.error(explain(response?.message, algorithm, t) || t('request.failed'));
+        getExecutionLogsList();
+    }, [getExecutionLogsList, graph, graphNumsScope, graphSpace, t]);
+
+    const reopen = useCallback(content => {
+        const {engine: kind, algorithm, params} = readRun(content);
+        saveAlgorithmForm(graphSpace, graph, `${kind}.${algorithm.name}`, toValues(algorithm, params));
+        setEngine(kind);
+        setReopened({name: algorithm.name, at: Date.now()});
+    }, [graph, graphSpace, setEngine]);
+
+    const resetGraphStatus = useCallback(
+        (status, message, data) => {
+            algorithmRequest.current = null;
+            setPanelType(CLOSED);
+            setAlgorithmOnCanvas();
+            setGraphOptions();
+            status && setQueryStatus(status);
+            setQueryMessage(message);
+            data && setQueryResult(data);
+        }, [CLOSED]);
+
+    const updatePanelType = useCallback(type => {
+        setPanelType(type);
+    }, []);
+
+    const onExecutePageChange = useCallback((page, pageSize) => {
+        setExecutePage(page);
+        setPageSize(pageSize);
+    }, []);
+
+    const onFavoritePageChange = useCallback((page, pageSize) => {
+        setFavoritePage(page);
+        setPageSize(pageSize);
+    }, []);
+
+    const onChangeFavorSearch = useCallback(values => {
+        setFavorSearch(values);
+    }, []);
+
+    const onSortChange = useCallback((pagination, filters, sort) => {
+        setSortMode(sort.order === 'ascend' ? 'asc' : 'desc');
+    }, []);
+
+    const onGraphRenderModeChange = useCallback(
+        value => {
+            setGraphRenderMode(value);
+        },
+        []
+    );
+
+    return (
+        <>
+            <div className={c.algorithmContent}>
+                <AlgorithmFormHome
+                    key={JSON.stringify([graphSpace, graph, identityVersion, reopened?.at])}
+                    engine={engine}
+                    onEngineChange={setEngine}
+                    schema={schema}
+                    onRun={engine === 'olap' ? runGlobal : runLocal}
+                    reopened={reopened?.name}
+                    currentAlgorithm={engine === 'olap' ? undefined : algorithmOnCanvas}
+                    graphSpace={graphSpace}
+                    graph={graph}
+                />
+                {engine === 'olap' ? <OlapResult taskId={olapTask} onSelect={setOlapTask} kinds={schema.vertex} onEnd={getExecutionLogsList} /> : <GraphResult
+                    data={queryResult}
+                    metaData={metaData}
+                    options={graphOptions}
+                    queryStatus={queryStatus}
+                    queryMessage={queryMessage}
+                    panelType={panelType}
+                    graphNums={graphNums}
+                    onRefreshGraphNums={getGraphNumsInfo}
+                    updatePanelType={updatePanelType}
+                    resetGraphStatus={resetGraphStatus}
+                    graphRenderMode={graphRenderMode}
+                    onGraphRenderModeChange={onGraphRenderModeChange}
+                />}
+            </div>
+            <LogsDetail
+                pageExecute={pageExecute}
+                pageFavorite={pageFavorite}
+                pageSize={pageSize}
+                executionLogsLoading={executionLogsLoading}
+                favoriteQueriesLoading={favoriteQueriesLoading}
+                executionLogsError={executionLogsError}
+                favoriteQueriesError={favoriteQueriesError}
+                onRetryExecutionLogs={retryExecutionLogs}
+                onRetryFavoriteQueries={retryFavoriteQueries}
+                onExecutePageChange={onExecutePageChange}
+                onFavoritePageChange={onFavoritePageChange}
+                onChangeFavorSearch={onChangeFavorSearch}
+                onSortChange={onSortChange}
+                onRefresh={onFavoriteRefresh}
+                onReopen={reopen}
+                favoriteQueriesData={favoriteQueriesData}
+                executionLogsData={executionLogsData}
+            />
+        </>
+    );
+};
+
+export default AlgorithmHome;

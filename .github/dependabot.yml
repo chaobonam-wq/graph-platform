@@ -1,0 +1,15 @@
+version: 2
+updates:
+  - package-ecosystem: maven
+    directory: /graph-server
+    schedule: {interval: weekly}
+    groups:
+      libraries: {patterns: ["*"]}
+  - package-ecosystem: npm
+    directory: /graph-ui
+    schedule: {interval: weekly}
+    groups:
+      libraries: {patterns: ["*"]}
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: {interval: monthly}

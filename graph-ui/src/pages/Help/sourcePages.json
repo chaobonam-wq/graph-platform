@@ -1,0 +1,462 @@
+[
+    {
+        "key": "ban-do",
+        "title": "Bắt đầu từ đây: bản đồ mã nguồn",
+        "file": "ban-do.md"
+    },
+    {
+        "key": "bao-tri",
+        "title": "Sổ tay bảo trì",
+        "file": "bao-tri.md"
+    },
+    {
+        "key": "catalog",
+        "title": "catalog: Không gian và đồ thị",
+        "file": "catalog.md",
+        "pages": [
+            {
+                "key": "catalog-hop-dong",
+                "title": "Hợp đồng, kiểu dữ liệu và sự kiện",
+                "file": "catalog/hop-dong.md"
+            },
+            {
+                "key": "catalog-dich-vu",
+                "title": "API và dịch vụ",
+                "file": "catalog/dich-vu.md"
+            },
+            {
+                "key": "catalog-luat-va-bang",
+                "title": "Luật và bảng SQL",
+                "file": "catalog/luat-va-bang.md"
+            }
+        ]
+    },
+    {
+        "key": "schema",
+        "title": "schema: Cấu trúc dữ liệu",
+        "file": "schema.md",
+        "pages": [
+            {
+                "key": "schema-hop-dong",
+                "title": "Hợp đồng và sự kiện",
+                "file": "schema/hop-dong.md"
+            },
+            {
+                "key": "schema-kieu",
+                "title": "Loại đỉnh, loại cạnh, thuộc tính, chỉ mục",
+                "file": "schema/kieu.md"
+            },
+            {
+                "key": "schema-luat",
+                "title": "Luật khi đổi cấu trúc",
+                "file": "schema/luat.md"
+            },
+            {
+                "key": "schema-dich-vu",
+                "title": "API, dịch vụ và bảng SQL",
+                "file": "schema/dich-vu.md"
+            },
+            {
+                "key": "schema-kich-ban",
+                "title": "Cấu trúc viết bằng câu lệnh",
+                "file": "schema/kich-ban.md"
+            }
+        ]
+    },
+    {
+        "key": "store",
+        "title": "store: Kho RocksDB",
+        "file": "store.md",
+        "pages": [
+            {
+                "key": "store-kho",
+                "title": "Kho, giao dịch và ảnh chụp",
+                "file": "store/kho.md"
+            },
+            {
+                "key": "store-byte-va-nhat-ky",
+                "title": "Mã hóa byte và nhật ký thay đổi",
+                "file": "store/byte-va-nhat-ky.md"
+            }
+        ]
+    },
+    {
+        "key": "graphdata",
+        "title": "graphdata: Đỉnh và cạnh",
+        "file": "graphdata.md",
+        "pages": [
+            {
+                "key": "graphdata-hop-dong",
+                "title": "Hợp đồng",
+                "file": "graphdata/hop-dong.md"
+            },
+            {
+                "key": "graphdata-kieu",
+                "title": "Kiểu dữ liệu",
+                "file": "graphdata/kieu.md"
+            },
+            {
+                "key": "graphdata-dich-vu",
+                "title": "API và dịch vụ",
+                "file": "graphdata/dich-vu.md"
+            },
+            {
+                "key": "graphdata-ma-hoa",
+                "title": "Đổi đỉnh, cạnh thành byte",
+                "file": "graphdata/ma-hoa.md"
+            },
+            {
+                "key": "graphdata-doc",
+                "title": "Đọc",
+                "file": "graphdata/doc.md"
+            },
+            {
+                "key": "graphdata-ghi",
+                "title": "Ghi",
+                "file": "graphdata/ghi.md"
+            },
+            {
+                "key": "graphdata-phien",
+                "title": "Phiên làm việc",
+                "file": "graphdata/phien.md"
+            },
+            {
+                "key": "graphdata-chi-muc",
+                "title": "Chỉ mục và ô kết quả thuật toán",
+                "file": "graphdata/chi-muc.md"
+            },
+            {
+                "key": "graphdata-bao-tri",
+                "title": "Việc chạy nền và thay đổi chờ gửi",
+                "file": "graphdata/bao-tri.md"
+            }
+        ]
+    },
+    {
+        "key": "execution",
+        "title": "execution: Kiểm soát việc chạy",
+        "file": "execution.md",
+        "pages": [
+            {
+                "key": "execution-hop-dong",
+                "title": "Hợp đồng, phiên có giới hạn và cách nối bảng",
+                "file": "execution/hop-dong.md"
+            },
+            {
+                "key": "execution-chay",
+                "title": "Phần chạy",
+                "file": "execution/chay.md"
+            }
+        ]
+    },
+    {
+        "key": "task",
+        "title": "task: Tác vụ nền",
+        "file": "task.md",
+        "pages": [
+            {
+                "key": "task-tac-vu",
+                "title": "Toàn bộ module",
+                "file": "task/tac-vu.md"
+            }
+        ]
+    },
+    {
+        "key": "query",
+        "title": "query: Cypher và Gremlin",
+        "file": "query.md",
+        "pages": [
+            {
+                "key": "query-hop-dong",
+                "title": "Hợp đồng, API và dịch vụ",
+                "file": "query/hop-dong.md"
+            },
+            {
+                "key": "query-lich-su",
+                "title": "Lịch sử, câu đã lưu và tìm nhanh",
+                "file": "query/lich-su.md"
+            },
+            {
+                "key": "query-cu-phap",
+                "title": "Cypher: đọc câu và kiểm tra nghĩa",
+                "file": "query/cu-phap.md"
+            },
+            {
+                "key": "query-ke-hoach",
+                "title": "Cypher: lập kế hoạch",
+                "file": "query/ke-hoach.md"
+            },
+            {
+                "key": "query-tim-mau",
+                "title": "Cypher: đi tìm mẫu",
+                "file": "query/tim-mau.md"
+            },
+            {
+                "key": "query-chay",
+                "title": "Cypher: chạy",
+                "file": "query/chay.md"
+            },
+            {
+                "key": "query-gia-tri",
+                "title": "Cypher: tính biểu thức và giá trị",
+                "file": "query/gia-tri.md"
+            },
+            {
+                "key": "query-gremlin",
+                "title": "Gremlin",
+                "file": "query/gremlin.md"
+            }
+        ]
+    },
+    {
+        "key": "algorithm",
+        "title": "algorithm: Thuật toán",
+        "file": "algorithm.md",
+        "pages": [
+            {
+                "key": "algorithm-dich-vu",
+                "title": "API, dịch vụ và tham số",
+                "file": "algorithm/dich-vu.md"
+            },
+            {
+                "key": "algorithm-tu-vai-dinh",
+                "title": "Thuật toán đi từ vài đỉnh",
+                "file": "algorithm/tu-vai-dinh.md"
+            },
+            {
+                "key": "algorithm-may-duyet",
+                "title": "Máy đi trên đồ thị",
+                "file": "algorithm/may-duyet.md"
+            },
+            {
+                "key": "algorithm-toan-do-thi",
+                "title": "Quan trọng và cộng đồng",
+                "file": "algorithm/toan-do-thi.md"
+            },
+            {
+                "key": "algorithm-duong-di-va-cau-truc",
+                "title": "Đường đi và cấu trúc",
+                "file": "algorithm/duong-di-va-cau-truc.md"
+            },
+            {
+                "key": "algorithm-may-toan-do-thi",
+                "title": "Máy chạy toàn đồ thị",
+                "file": "algorithm/may-toan-do-thi.md"
+            },
+            {
+                "key": "algorithm-giong-nhau",
+                "title": "Vector và tìm mục giống",
+                "file": "algorithm/giong-nhau.md"
+            }
+        ]
+    },
+    {
+        "key": "ingest",
+        "title": "ingest: Nhập dữ liệu",
+        "file": "ingest.md",
+        "pages": [
+            {
+                "key": "ingest-nguon-khai-bao",
+                "title": "Khai báo nguồn dữ liệu",
+                "file": "ingest/nguon-khai-bao.md"
+            },
+            {
+                "key": "ingest-noi-nguon",
+                "title": "Nối tới từng loại nguồn",
+                "file": "ingest/noi-nguon.md"
+            },
+            {
+                "key": "ingest-dinh-dang",
+                "title": "Đọc CSV, Excel, JSON",
+                "file": "ingest/dinh-dang.md"
+            },
+            {
+                "key": "ingest-nap",
+                "title": "Nạp vào đồ thị",
+                "file": "ingest/nap.md"
+            },
+            {
+                "key": "ingest-viec-nhap",
+                "title": "Việc nhập và lịch chạy",
+                "file": "ingest/viec-nhap.md"
+            },
+            {
+                "key": "ingest-tu-bang",
+                "title": "Dựng đồ thị từ bảng",
+                "file": "ingest/tu-bang.md"
+            },
+            {
+                "key": "ingest-ra-ngoai",
+                "title": "Gửi ra Kafka, xuất và dữ liệu mẫu",
+                "file": "ingest/ra-ngoai.md"
+            }
+        ]
+    },
+    {
+        "key": "ai",
+        "title": "ai: Trí tuệ nhân tạo",
+        "file": "ai.md",
+        "pages": [
+            {
+                "key": "ai-cai-dat",
+                "title": "Cửa ra dịch vụ AI và cài đặt",
+                "file": "ai/cai-dat.md"
+            },
+            {
+                "key": "ai-viet-cau",
+                "title": "Viết câu truy vấn từ câu hỏi",
+                "file": "ai/viet-cau.md"
+            },
+            {
+                "key": "ai-tra-loi",
+                "title": "Trả lời câu hỏi",
+                "file": "ai/tra-loi.md"
+            },
+            {
+                "key": "ai-tai-lieu",
+                "title": "Tài liệu và tìm trong tài liệu",
+                "file": "ai/tai-lieu.md"
+            },
+            {
+                "key": "ai-rut-trich",
+                "title": "Rút đỉnh, cạnh từ văn bản",
+                "file": "ai/rut-trich.md"
+            },
+            {
+                "key": "ai-mcp",
+                "title": "Công cụ cho trợ lý AI (MCP)",
+                "file": "ai/mcp.md"
+            }
+        ]
+    },
+    {
+        "key": "auth",
+        "title": "auth: Tài khoản và quyền",
+        "file": "auth.md",
+        "pages": [
+            {
+                "key": "auth-hop-dong",
+                "title": "Hợp đồng, kiểu dữ liệu và sự kiện",
+                "file": "auth/hop-dong.md"
+            },
+            {
+                "key": "auth-api-va-bao-ve",
+                "title": "API và lớp bảo vệ",
+                "file": "auth/api-va-bao-ve.md"
+            },
+            {
+                "key": "auth-dich-vu",
+                "title": "Dịch vụ: đăng nhập, xét quyền, tài khoản",
+                "file": "auth/dich-vu.md"
+            },
+            {
+                "key": "auth-luat-va-bang",
+                "title": "Luật, bảng SQL và máy chủ của công ty",
+                "file": "auth/luat-va-bang.md"
+            }
+        ]
+    },
+    {
+        "key": "operations",
+        "title": "operations: Vận hành",
+        "file": "operations.md",
+        "pages": [
+            {
+                "key": "operations-dung-chung",
+                "title": "Phần dùng chung và cấu hình web",
+                "file": "operations/dung-chung.md"
+            },
+            {
+                "key": "operations-nhat-ky",
+                "title": "Nhật ký",
+                "file": "operations/nhat-ky.md"
+            },
+            {
+                "key": "operations-sao-luu",
+                "title": "Sao lưu và khôi phục",
+                "file": "operations/sao-luu.md"
+            },
+            {
+                "key": "operations-theo-doi",
+                "title": "Theo dõi và bảo vệ bộ nhớ",
+                "file": "operations/theo-doi.md"
+            }
+        ]
+    },
+    {
+        "key": "cluster",
+        "title": "cluster: Nhiều máy chủ",
+        "file": "cluster.md",
+        "pages": [
+            {
+                "key": "cluster-mot-may",
+                "title": "Hợp đồng, cài đặt và chế độ một máy",
+                "file": "cluster/mot-may.md"
+            },
+            {
+                "key": "cluster-raft",
+                "title": "Raft: thống nhất giữa các máy",
+                "file": "cluster/raft.md"
+            },
+            {
+                "key": "cluster-chuyen-tiep",
+                "title": "Chuyển yêu cầu sang máy chính",
+                "file": "cluster/chuyen-tiep.md"
+            }
+        ]
+    },
+    {
+        "key": "web",
+        "title": "web: Hạ tầng HTTP",
+        "file": "web.md",
+        "pages": [
+            {
+                "key": "web-http",
+                "title": "Toàn bộ module",
+                "file": "web/http.md"
+            }
+        ]
+    },
+    {
+        "key": "shared",
+        "title": "shared: Dùng chung",
+        "file": "shared.md",
+        "pages": [
+            {
+                "key": "shared-chung",
+                "title": "Toàn bộ module",
+                "file": "shared/chung.md"
+            }
+        ]
+    },
+    {
+        "key": "annotation",
+        "title": "Từ điển annotation",
+        "file": "annotation.md"
+    },
+    {
+        "key": "thu-vien",
+        "title": "Từ điển thư viện",
+        "file": "thu-vien.md"
+    },
+    {
+        "key": "sql",
+        "title": "Cài đặt, bảng SQL, lời dặn AI",
+        "file": "sql.md"
+    },
+    {
+        "key": "kiem-thu",
+        "title": "Kiểm thử",
+        "file": "kiem-thu.md"
+    },
+    {
+        "key": "giao-dien",
+        "title": "Kiến trúc giao diện",
+        "file": "giao-dien.md"
+    },
+    {
+        "key": "tra-cuu",
+        "title": "Tra tên file và địa chỉ API",
+        "file": "tra-cuu.md"
+    }
+]

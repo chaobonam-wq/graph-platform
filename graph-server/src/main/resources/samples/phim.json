@@ -1,0 +1,28 @@
+{
+  "vertices": {
+    "người xem": [{"tên": "Lan"}, {"tên": "Minh"}, {"tên": "Ngọc"}, {"tên": "Phúc"}, {"tên": "Quỳnh"}],
+    "phim": [
+      {"tên": "Em bé Hà Nội", "năm": 1974, "đạo diễn": "Hải Ninh"},
+      {"tên": "Cánh đồng hoang", "năm": 1979, "đạo diễn": "Hồng Sến"},
+      {"tên": "Bao giờ cho đến tháng Mười", "năm": 1984, "đạo diễn": "Đặng Nhật Minh"},
+      {"tên": "Cô gái trên sông", "năm": 1987, "đạo diễn": "Đặng Nhật Minh"},
+      {"tên": "Mùi đu đủ xanh", "năm": 1993, "đạo diễn": "Trần Anh Hùng"}
+    ]
+  },
+  "edges": {
+    "chấm": [
+      {"from": "Lan", "to": "Em bé Hà Nội", "properties": {"điểm": 9}},
+      {"from": "Lan", "to": "Cánh đồng hoang", "properties": {"điểm": 8}},
+      {"from": "Lan", "to": "Mùi đu đủ xanh", "properties": {"điểm": 10}},
+      {"from": "Minh", "to": "Em bé Hà Nội", "properties": {"điểm": 8}},
+      {"from": "Minh", "to": "Cánh đồng hoang", "properties": {"điểm": 9}},
+      {"from": "Ngọc", "to": "Bao giờ cho đến tháng Mười", "properties": {"điểm": 10}},
+      {"from": "Ngọc", "to": "Cô gái trên sông", "properties": {"điểm": 8}},
+      {"from": "Ngọc", "to": "Mùi đu đủ xanh", "properties": {"điểm": 9}},
+      {"from": "Phúc", "to": "Cánh đồng hoang", "properties": {"điểm": 7}},
+      {"from": "Phúc", "to": "Bao giờ cho đến tháng Mười", "properties": {"điểm": 9}},
+      {"from": "Quỳnh", "to": "Em bé Hà Nội", "properties": {"điểm": 10}},
+      {"from": "Quỳnh", "to": "Cô gái trên sông", "properties": {"điểm": 7}}
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+.empty {
+    padding: 64px 16px;
+    border: 1px solid var(--workbench-color-border);
+    border-radius: var(--workbench-radius-lg);
+    background: var(--workbench-color-surface, #fff);
+
+    p {
+        margin: 4px 0 0;
+        color: var(--workbench-color-text-secondary);
+    }
+}
+
+.graph {
+    margin: 4px;
+}

@@ -1,0 +1,33 @@
+# Một máy chủ cùng PostgreSQL. Chạy: GRAPH_ADMIN_PASSWORD=… POSTGRES_PASSWORD=… docker compose up
+services:
+  database:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: graph
+      POSTGRES_USER: graph
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Đặt mật khẩu cho PostgreSQL}
+    volumes:
+      - database:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U graph -d graph"]
+      interval: 5s
+      retries: 20
+  server:
+    build: .
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      GRAPH_ADMIN_PASSWORD: ${GRAPH_ADMIN_PASSWORD:?Đặt mật khẩu cho tài khoản admin, ít nhất 8 ký tự}
+      GRAPH_DB_URL: jdbc:postgresql://database:5432/graph
+      GRAPH_DB_USERNAME: graph
+      GRAPH_DB_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - graph:/srv/graph/data
+    depends_on:
+      database:
+        condition: service_healthy
+    # Chờ các câu đang chạy và đóng kho cho gọn trước khi tắt.
+    stop_grace_period: 60s
+volumes:
+  database:
+  graph:

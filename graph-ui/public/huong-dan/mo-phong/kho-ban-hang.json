@@ -1,0 +1,824 @@
+{
+ "name": "Từ kho bán hàng tới câu trả lời",
+ "codes": {
+  "của": 1,
+  "gồm": 2,
+  "mã_khách_hàng": 1,
+  "tên": 2,
+  "tỉnh": 3,
+  "tuổi": 4,
+  "mã_sản_phẩm": 5,
+  "nhóm": 6,
+  "giá": 7,
+  "mã_đơn_hàng": 8,
+  "số_lượng": 9,
+  "ngày": 10
+ },
+ "start": {
+  "look": [
+   "kho"
+  ],
+  "title": "Kho đang có ba bảng",
+  "text": [
+   "2 khách hàng, 2 sản phẩm, 3 đơn hàng. PostgreSQL và RocksDB còn trống.",
+   "Nhìn dòng DH01: ô \"KH01\" không tả đơn hàng, nó chỉ sang một dòng ở bảng khách hàng. Đó là quan hệ, và nó sắp thành mũi tên. Bấm \"Bước tiếp\"."
+  ]
+ },
+ "places": [
+  {
+   "key": "kho",
+   "name": "Kho dữ liệu",
+   "note": "Nơi dữ liệu đang nằm. Chỉ bị đọc, không bị sửa.",
+   "tables": [
+    "đơn hàng",
+    "khách hàng",
+    "sản phẩm"
+   ]
+  },
+  {
+   "key": "dinh",
+   "name": "RocksDB: đỉnh",
+   "note": "Mỗi dòng có khóa và nội dung, luôn xếp theo khóa.",
+   "tables": [
+    "VERTEX"
+   ]
+  },
+  {
+   "key": "canh",
+   "name": "RocksDB: mũi tên",
+   "note": "Mỗi mũi tên ghi hai lần, xuôi và ngược.",
+   "tables": [
+    "OUT",
+    "IN"
+   ]
+  },
+  {
+   "key": "sql",
+   "name": "PostgreSQL: khung",
+   "note": "Có những loại gì, lấy dữ liệu từ đâu.",
+   "tables": [
+    "graph",
+    "schema",
+    "job"
+   ]
+  }
+ ],
+ "tables": {
+  "khách hàng": {
+   "title": "khách hàng",
+   "columns": [
+    "mã khách hàng",
+    "tên",
+    "tỉnh",
+    "tuổi"
+   ],
+   "rows": [
+    [
+     "KH01",
+     "An",
+     "Huế",
+     25
+    ],
+    [
+     "KH02",
+     "Bình",
+     "Hà Nội",
+     30
+    ]
+   ]
+  },
+  "sản phẩm": {
+   "title": "sản phẩm",
+   "columns": [
+    "mã sản phẩm",
+    "tên",
+    "nhóm",
+    "giá"
+   ],
+   "rows": [
+    [
+     "SP01",
+     "Bút",
+     "Văn phòng phẩm",
+     5000
+    ],
+    [
+     "SP02",
+     "Vở",
+     "Văn phòng phẩm",
+     12000
+    ]
+   ]
+  },
+  "đơn hàng": {
+   "title": "đơn hàng",
+   "columns": [
+    "mã đơn hàng",
+    "mã khách hàng",
+    "mã sản phẩm",
+    "số lượng",
+    "ngày"
+   ],
+   "rows": [
+    [
+     "DH01",
+     "KH01",
+     "SP01",
+     3,
+     "2026-12-01"
+    ],
+    [
+     "DH02",
+     "KH01",
+     "SP02",
+     1,
+     "2026-12-02"
+    ],
+    [
+     "DH03",
+     "KH02",
+     "SP01",
+     2,
+     "2026-12-02"
+    ]
+   ]
+  },
+  "graph": {
+   "title": "graph: có những đồ thị nào",
+   "columns": [
+    "số",
+    "tên",
+    "thư mục"
+   ]
+  },
+  "schema": {
+   "title": "schema_element: có những loại nào",
+   "columns": [
+    "kiểu và số",
+    "tên"
+   ]
+  },
+  "job": {
+   "title": "import_job: nhập từng bảng ra sao",
+   "columns": [
+    "việc nhập",
+    "cột nào đi vào đâu"
+   ]
+  },
+  "VERTEX": {
+   "title": "Ngăn VERTEX: từng đỉnh",
+   "columns": [
+    "khóa",
+    "nội dung"
+   ],
+   "sorted": true
+  },
+  "OUT": {
+   "title": "Ngăn OUT: mũi tên viết xuôi",
+   "columns": [
+    "khóa",
+    "nội dung"
+   ],
+   "sorted": true
+  },
+  "IN": {
+   "title": "Ngăn IN: mũi tên viết ngược",
+   "columns": [
+    "khóa",
+    "nội dung"
+   ],
+   "sorted": true
+  }
+ },
+ "steps": [
+  {
+   "part": "Dựng khung",
+   "add": {
+    "graph": [
+     [
+      1,
+      "Kho bán hàng",
+      "thư-mục-1"
+     ]
+    ]
+   },
+   "title": "Tạo đồ thị \"Kho bán hàng\"",
+   "text": [
+    "PostgreSQL có thêm đúng một dòng. Cột \"thư mục\" cho biết dữ liệu của đồ thị này sẽ nằm ở thư mục RocksDB nào.",
+    "Trong máy, tên thư mục là một chuỗi dài ngẫu nhiên. Ở đây viết ngắn cho dễ nhìn."
+   ],
+   "look": [
+    "kho",
+    "sql"
+   ]
+  },
+  {
+   "read": {
+    "đơn hàng": [
+     "DH01",
+     "DH02",
+     "DH03"
+    ]
+   },
+   "table": {
+    "title": "Đề xuất",
+    "columns": [
+     "Bảng",
+     "Mỗi dòng thành",
+     "Mũi tên"
+    ],
+    "rows": [
+     [
+      "khách hàng",
+      "đỉnh khách_hàng",
+      "không có"
+     ],
+     [
+      "sản phẩm",
+      "đỉnh sản_phẩm",
+      "không có"
+     ],
+     [
+      "đơn hàng",
+      "đỉnh đơn_hàng",
+      "của, gồm"
+     ]
+    ]
+   },
+   "title": "Máy xem các cột rồi gợi ý, bạn chọn",
+   "text": [
+    "Bảng nào có cột mã riêng thì mỗi dòng thành một đỉnh. Cột \"mã khách hàng\" của đơn hàng chứa đúng những mã có trong bảng khách hàng, nên máy gợi ý nối hai bảng. Cột \"mã sản phẩm\" cũng vậy.",
+    "Bạn đồng ý cả hai và đặt tên cho dễ đọc: đơn hàng \"của\" khách, đơn hàng \"gồm\" sản phẩm. Tới đây chưa ghi gì cả."
+   ],
+   "look": [
+    "kho",
+    "sql"
+   ]
+  },
+  {
+   "add": {
+    "schema": [
+     [
+      "PROPERTY 1 đến 10",
+      "mã_khách_hàng, tên, tỉnh, tuổi, mã_sản_phẩm, nhóm, giá, mã_đơn_hàng, số_lượng, ngày"
+     ],
+     [
+      "VERTEX 1",
+      "khách_hàng"
+     ],
+     [
+      "VERTEX 2",
+      "sản_phẩm"
+     ],
+     [
+      "VERTEX 3",
+      "đơn_hàng"
+     ],
+     [
+      "EDGE 1",
+      "của (đơn_hàng → khách_hàng)"
+     ],
+     [
+      "EDGE 2",
+      "gồm (đơn_hàng → sản_phẩm)"
+     ]
+    ]
+   },
+   "title": "Bạn đồng ý: máy ghi các loại vào PostgreSQL",
+   "text": [
+    "Mỗi loại được cấp một số: khách_hàng là đỉnh số 1, sản_phẩm số 2, đơn_hàng số 3. Hai loại mũi tên cũng được đánh số riêng, bắt đầu từ 1.",
+    "Nhớ những số này: RocksDB chỉ ghi số chứ không ghi tên, cho đỡ tốn chỗ."
+   ],
+   "look": [
+    "kho",
+    "sql"
+   ]
+  },
+  {
+   "add": {
+    "job": [
+     [
+      "khách_hàng",
+      "mỗi dòng → 1 đỉnh khách_hàng"
+     ],
+     [
+      "sản_phẩm",
+      "mỗi dòng → 1 đỉnh sản_phẩm"
+     ],
+     [
+      "đơn_hàng",
+      "mỗi dòng → 1 đỉnh đơn_hàng và 2 mũi tên"
+     ]
+    ]
+   },
+   "title": "Máy ghi cách nhập từng bảng",
+   "text": [
+    "Mỗi bảng của kho có một việc nhập, ghi rõ cột nào đi vào đâu. Nhờ vậy lần sau bạn chỉ cần bấm chạy lại.",
+    "Khung đã xong. Từ giờ PostgreSQL gần như đứng yên, chỉ RocksDB có thêm dòng."
+   ],
+   "look": [
+    "kho",
+    "sql"
+   ]
+  },
+  {
+   "part": "Nhập dữ liệu",
+   "read": {
+    "khách hàng": [
+     "KH01"
+    ]
+   },
+   "add": {
+    "VERTEX": [
+     {
+      "key": [
+       "1:KH01"
+      ],
+      "content": {
+       "tên": "An",
+       "tỉnh": "Huế",
+       "tuổi": 25,
+       "mã_khách_hàng": "KH01"
+      }
+     }
+    ]
+   },
+   "title": "Đọc dòng KH01 của bảng khách hàng",
+   "text": [
+    "Khóa là \"1:KH01\": số 1 là loại khách_hàng, KH01 là mã của An. Phần còn lại của dòng thành nội dung.",
+    "Một dòng của bảng thành một dòng trong ngăn VERTEX."
+   ],
+   "look": [
+    "kho",
+    "dinh"
+   ]
+  },
+  {
+   "read": {
+    "khách hàng": [
+     "KH02"
+    ],
+    "sản phẩm": [
+     "SP01",
+     "SP02"
+    ]
+   },
+   "add": {
+    "VERTEX": [
+     {
+      "key": [
+       "1:KH02"
+      ],
+      "content": {
+       "tên": "Bình",
+       "tỉnh": "Hà Nội",
+       "tuổi": 30,
+       "mã_khách_hàng": "KH02"
+      }
+     },
+     {
+      "key": [
+       "2:SP01"
+      ],
+      "content": {
+       "tên": "Bút",
+       "nhóm": "Văn phòng phẩm",
+       "giá": 5000,
+       "mã_sản_phẩm": "SP01"
+      }
+     },
+     {
+      "key": [
+       "2:SP02"
+      ],
+      "content": {
+       "tên": "Vở",
+       "nhóm": "Văn phòng phẩm",
+       "giá": 12000,
+       "mã_sản_phẩm": "SP02"
+      }
+     }
+    ]
+   },
+   "title": "Đọc KH02, SP01, SP02",
+   "text": [
+    "Làm y như vậy. Sản phẩm là loại số 2, nên khóa bắt đầu bằng \"2:\". RocksDB tự xếp các dòng theo khóa, nên khách nằm cạnh khách, sản phẩm nằm cạnh sản phẩm."
+   ],
+   "look": [
+    "kho",
+    "dinh"
+   ]
+  },
+  {
+   "read": {
+    "đơn hàng": [
+     "DH01"
+    ]
+   },
+   "add": {
+    "VERTEX": [
+     {
+      "key": [
+       "3:DH01"
+      ],
+      "content": {
+       "số_lượng": 3,
+       "ngày": "2026-12-01",
+       "mã_đơn_hàng": "DH01"
+      }
+     }
+    ]
+   },
+   "title": "Đọc dòng DH01 của bảng đơn hàng: phần đỉnh",
+   "text": [
+    "Dòng này có 5 ô. Mã đơn, số lượng và ngày thành đỉnh \"3:DH01\".",
+    "Hai ô \"mã khách hàng\" và \"mã sản phẩm\" không nằm trong nội dung. Hai bước tới bạn sẽ thấy chúng đi đâu."
+   ],
+   "look": [
+    "kho",
+    "dinh"
+   ]
+  },
+  {
+   "read": {
+    "đơn hàng": [
+     "DH01"
+    ]
+   },
+   "add": {
+    "OUT": [
+     {
+      "key": [
+       "3:DH01",
+       "của",
+       "1:KH01"
+      ]
+     }
+    ],
+    "IN": [
+     {
+      "key": [
+       "1:KH01",
+       "của",
+       "3:DH01"
+      ]
+     }
+    ]
+   },
+   "title": "Ô \"mã khách hàng\" của DH01 thành mũi tên",
+   "text": [
+    "DH01 ──của──► KH01. RocksDB không vẽ được mũi tên, nên máy ghép ba phần lại thành một khóa và ghi vào ngăn OUT.",
+    "Rồi ghi thêm một dòng viết ngược vào ngăn IN, bắt đầu bằng KH01. Một mũi tên luôn là hai dòng."
+   ],
+   "look": [
+    "kho",
+    "canh"
+   ]
+  },
+  {
+   "read": {
+    "đơn hàng": [
+     "DH01"
+    ]
+   },
+   "add": {
+    "OUT": [
+     {
+      "key": [
+       "3:DH01",
+       "gồm",
+       "2:SP01"
+      ]
+     }
+    ],
+    "IN": [
+     {
+      "key": [
+       "2:SP01",
+       "gồm",
+       "3:DH01"
+      ]
+     }
+    ]
+   },
+   "title": "Ô \"mã sản phẩm\" của DH01 thành mũi tên thứ hai",
+   "text": [
+    "DH01 ──gồm──► SP01. Lại hai dòng nữa.",
+    "Hai mũi tên này không có thông tin gì thêm, nên phần nội dung để trống. Khóa đã nói đủ."
+   ],
+   "look": [
+    "kho",
+    "canh"
+   ]
+  },
+  {
+   "read": {
+    "đơn hàng": [
+     "DH02",
+     "DH03"
+    ]
+   },
+   "add": {
+    "VERTEX": [
+     {
+      "key": [
+       "3:DH02"
+      ],
+      "content": {
+       "số_lượng": 1,
+       "ngày": "2026-12-02",
+       "mã_đơn_hàng": "DH02"
+      }
+     },
+     {
+      "key": [
+       "3:DH03"
+      ],
+      "content": {
+       "số_lượng": 2,
+       "ngày": "2026-12-02",
+       "mã_đơn_hàng": "DH03"
+      }
+     }
+    ],
+    "OUT": [
+     {
+      "key": [
+       "3:DH02",
+       "của",
+       "1:KH01"
+      ]
+     },
+     {
+      "key": [
+       "3:DH02",
+       "gồm",
+       "2:SP02"
+      ]
+     },
+     {
+      "key": [
+       "3:DH03",
+       "của",
+       "1:KH02"
+      ]
+     },
+     {
+      "key": [
+       "3:DH03",
+       "gồm",
+       "2:SP01"
+      ]
+     }
+    ],
+    "IN": [
+     {
+      "key": [
+       "1:KH01",
+       "của",
+       "3:DH02"
+      ]
+     },
+     {
+      "key": [
+       "2:SP02",
+       "gồm",
+       "3:DH02"
+      ]
+     },
+     {
+      "key": [
+       "1:KH02",
+       "của",
+       "3:DH03"
+      ]
+     },
+     {
+      "key": [
+       "2:SP01",
+       "gồm",
+       "3:DH03"
+      ]
+     }
+    ]
+   },
+   "title": "Đọc nốt DH02 và DH03",
+   "text": [
+    "Mỗi đơn thêm 1 đỉnh và 2 mũi tên, tức là 5 dòng.",
+    "Nhìn ngăn IN: hai đơn của KH01 nằm liền nhau, vì khóa của chúng cùng bắt đầu bằng \"1:KH01\". Đây là điều quan trọng nhất của cả cách lưu này."
+   ],
+   "look": [
+    "dinh",
+    "canh"
+   ]
+  },
+  {
+   "part": "Hỏi ra",
+   "read": {
+    "graph": [
+     "1"
+    ],
+    "schema": [
+     "VERTEX 1",
+     "EDGE 1",
+     "EDGE 2"
+    ]
+   },
+   "title": "Câu hỏi: khách KH01 mua gì?",
+   "text": [
+    "MATCH (k:khách_hàng {mã_khách_hàng:'KH01'})<-[:của]-(d)-[:gồm]->(p) RETURN p.tên, d.số_lượng",
+    "Đầu tiên máy tra khung để đổi tên thành số: khách_hàng là 1, của là 1, gồm là 2. Biết loại và mã thì ghép được khóa \"1:KH01\" ngay, không phải tìm."
+   ],
+   "look": [
+    "sql"
+   ]
+  },
+  {
+   "read": {
+    "VERTEX": [
+     "1:KH01"
+    ]
+   },
+   "title": "Lấy đỉnh 1:KH01",
+   "text": [
+    "Mở ngăn VERTEX, tới đúng khóa \"1:KH01\". Có thật, đó là An. Đã đọc 1 dòng."
+   ],
+   "look": [
+    "dinh",
+    "canh"
+   ]
+  },
+  {
+   "read": {
+    "IN": [
+     "1:KH01 | của | 3:DH01",
+     "1:KH01 | của | 3:DH02"
+    ]
+   },
+   "title": "Đi ngược mũi tên: đơn nào của KH01?",
+   "text": [
+    "Mở ngăn IN, tới chỗ \"1:KH01 › của\", đọc xuống cho tới khi khóa đổi. Được hai dòng nằm liền nhau: DH01 và DH02.",
+    "Đã đọc 3 dòng."
+   ],
+   "look": [
+    "dinh",
+    "canh"
+   ]
+  },
+  {
+   "read": {
+    "OUT": [
+     "3:DH01 | gồm | 2:SP01",
+     "3:DH02 | gồm | 2:SP02"
+    ]
+   },
+   "title": "Đi xuôi mũi tên: trong hai đơn đó có gì?",
+   "text": [
+    "Mở ngăn OUT, tới chỗ \"3:DH01 › gồm\" rồi \"3:DH02 › gồm\". Được SP01 và SP02.",
+    "Đã đọc 5 dòng."
+   ],
+   "look": [
+    "dinh",
+    "canh"
+   ]
+  },
+  {
+   "read": {
+    "VERTEX": [
+     "2:SP01",
+     "2:SP02",
+     "3:DH01",
+     "3:DH02"
+    ]
+   },
+   "title": "Lấy tên sản phẩm và số lượng",
+   "text": [
+    "Câu hỏi cần tên sản phẩm và số lượng, nên máy đọc nội dung của 2 sản phẩm và 2 đơn. Tổng cộng 9 dòng."
+   ],
+   "look": [
+    "dinh",
+    "canh"
+   ]
+  },
+  {
+   "table": {
+    "title": "Kết quả",
+    "columns": [
+     "p.tên",
+     "d.số_lượng"
+    ],
+    "rows": [
+     [
+      "Bút",
+      3
+     ],
+     [
+      "Vở",
+      1
+     ]
+    ]
+   },
+   "title": "Câu trả lời",
+   "text": [
+    "Kho có 10 khách hay 1 triệu khách thì câu này vẫn chỉ đọc 9 dòng, vì máy nhảy thẳng tới chỗ của KH01 rồi đi theo mũi tên.",
+    "Bạn tự kiểm được: ở phần thực hành, bấm nút đo của câu này thì tổng số lần đọc cũng là 9."
+   ],
+   "look": [
+    "dinh",
+    "canh"
+   ]
+  },
+  {
+   "read": {
+    "IN": [
+     "2:SP01 | gồm | 3:DH01",
+     "2:SP01 | gồm | 3:DH03"
+    ],
+    "OUT": [
+     "3:DH01 | của | 1:KH01",
+     "3:DH03 | của | 1:KH02"
+    ],
+    "VERTEX": [
+     "2:SP01",
+     "1:KH01",
+     "1:KH02"
+    ]
+   },
+   "title": "Hỏi ngược lại: ai mua Bút?",
+   "text": [
+    "Bắt đầu từ \"2:SP01\". Ngăn IN cho biết đơn nào có Bút: DH01, DH03. Ngăn OUT cho biết hai đơn đó của ai: KH01, KH02. Trả lời: An và Bình.",
+    "Nhờ có cả hai ngăn, hỏi xuôi hay hỏi ngược đều nhanh như nhau."
+   ],
+   "look": [
+    "dinh",
+    "canh"
+   ]
+  },
+  {
+   "read": {
+    "VERTEX": [
+     "1:KH01",
+     "1:KH02"
+    ]
+   },
+   "title": "Nếu hỏi bằng tên \"An\" thay vì mã?",
+   "text": [
+    "Tên không nằm trong khóa, nên máy không nhảy thẳng tới được. Nó phải đọc mọi khách_hàng rồi giữ lại người tên An. Có 10 khách thì đọc 10, có 1 triệu thì đọc 1 triệu.",
+    "Khi đó bạn tạo thêm chỉ mục cho thuộc tính \"tên\". Chỉ mục là một ngăn nữa của RocksDB, có khóa bắt đầu bằng tên, nên lại nhảy thẳng tới được."
+   ],
+   "look": [
+    "dinh",
+    "canh"
+   ]
+  },
+  {
+   "part": "Sửa, xóa",
+   "add": {
+    "VERTEX": [
+     {
+      "key": [
+       "3:DH01"
+      ],
+      "content": {
+       "số_lượng": 5,
+       "ngày": "2026-12-01",
+       "mã_đơn_hàng": "DH01"
+      }
+     }
+    ]
+   },
+   "title": "Sửa: đơn DH01 đổi số lượng từ 3 thành 5",
+   "text": [
+    "Khóa giữ nguyên, chỉ nội dung thay đổi, nên máy ghi đè đúng một dòng. Nhập lại một file đã sửa cũng vậy: cùng mã thì dòng cũ được cập nhật, không bị thêm trùng."
+   ],
+   "look": [
+    "dinh",
+    "canh"
+   ]
+  },
+  {
+   "remove": {
+    "VERTEX": [
+     "3:DH02"
+    ],
+    "OUT": [
+     "3:DH02 | của | 1:KH01",
+     "3:DH02 | gồm | 2:SP02"
+    ],
+    "IN": [
+     "1:KH01 | của | 3:DH02",
+     "2:SP02 | gồm | 3:DH02"
+    ]
+   },
+   "title": "Xóa đơn DH02",
+   "text": [
+    "Mất đỉnh \"3:DH02\" và mọi mũi tên có nó ở cả hai ngăn: 5 dòng. An và Vở vẫn còn, chỉ không còn nối với nhau qua đơn này.",
+    "PostgreSQL không đổi gì, vì loại đơn_hàng vẫn còn đó."
+   ],
+   "look": [
+    "dinh",
+    "canh"
+   ]
+  }
+ ]
+}

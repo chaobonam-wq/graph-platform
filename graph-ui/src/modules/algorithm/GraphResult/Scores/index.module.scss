@@ -1,0 +1,80 @@
+/* Góc phải, dưới hàng nút của khung vẽ: chú giải ở góc trái, số đỉnh ở đáy, nên chỗ này không che gì. */
+.scores {
+    position: absolute;
+    z-index: 5;
+    top: 92px;
+    right: calc(12px + var(--panel-width, 0px));
+    box-sizing: border-box;
+    width: 230px;
+    max-height: min(60%, calc(var(--analysis-result-height, 100vh) - 160px));
+    padding: 8px 12px;
+    overflow: auto;
+    border: 1px solid var(--workbench-color-border);
+    border-radius: 10px;
+    background: rgb(255 255 255 / 94%);
+    font-size: 12px;
+
+    &:not([open]) {
+        width: auto;
+    }
+
+    summary {
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    small {
+        display: block;
+        margin-top: 2px;
+        color: var(--workbench-color-text-secondary);
+        font-size: 12px;
+        font-weight: 400;
+    }
+
+    h4 {
+        margin: 10px 0 4px;
+        color: var(--workbench-color-text-secondary);
+        font-size: 12px;
+    }
+
+    ol {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    li {
+        display: flex;
+        gap: 8px;
+        justify-content: space-between;
+        padding: 3px 0;
+        border-top: 1px solid var(--workbench-color-canvas);
+        overflow-wrap: anywhere;
+    }
+
+    b {
+        flex-shrink: 0;
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+.value {
+    font-size: 20px;
+    font-variant-numeric: tabular-nums;
+}
+
+.night {
+    top: 88px;
+    border-color: rgb(255 255 255 / 12%);
+    background: rgb(4 24 28 / 80%);
+    color: #eaf4f4;
+
+    small,
+    h4 {
+        color: #9dbcbe;
+    }
+
+    li {
+        border-color: rgb(255 255 255 / 12%);
+    }
+}

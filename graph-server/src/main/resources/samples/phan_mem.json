@@ -1,0 +1,31 @@
+{
+  "vertices": {
+    "người": [
+      {"tên": "An", "tuổi": 29, "thành phố": "Hà Nội"},
+      {"tên": "Bình", "tuổi": 27, "thành phố": "Huế"},
+      {"tên": "Chi", "tuổi": 32, "thành phố": "Hà Nội"},
+      {"tên": "Dũng", "tuổi": 35, "thành phố": "Đà Nẵng"},
+      {"tên": "Hà", "tuổi": 24, "thành phố": "Đà Nẵng"}
+    ],
+    "phần mềm": [
+      {"tên": "Sổ Tay", "ngôn ngữ": ["Java", "Kotlin"], "giá": 199000},
+      {"tên": "Bản Đồ Quán", "ngôn ngữ": ["Java"], "giá": 329000},
+      {"tên": "Nhắc Việc", "ngôn ngữ": ["Python"], "giá": 0}
+    ]
+  },
+  "edges": {
+    "quen": [
+      {"from": "An", "to": "Bình", "properties": {"từ ngày": "2016-01-10"}},
+      {"from": "An", "to": "Dũng", "properties": {"từ ngày": "2017-02-20"}},
+      {"from": "Chi", "to": "Hà", "properties": {"từ ngày": "2021-09-05"}},
+      {"from": "Bình", "to": "Hà", "properties": {"từ ngày": "2023-03-08"}}
+    ],
+    "làm ra": [
+      {"from": "An", "to": "Sổ Tay", "properties": {"từ ngày": "2017-12-10", "đóng góp": 0.4}},
+      {"from": "Dũng", "to": "Sổ Tay", "properties": {"từ ngày": "2017-12-10", "đóng góp": 0.4}},
+      {"from": "Chi", "to": "Sổ Tay", "properties": {"từ ngày": "2019-03-24", "đóng góp": 0.2}},
+      {"from": "Dũng", "to": "Bản Đồ Quán", "properties": {"từ ngày": "2020-05-12", "đóng góp": 1.0}},
+      {"from": "Hà", "to": "Nhắc Việc", "properties": {"từ ngày": "2024-07-01", "đóng góp": 1.0}}
+    ]
+  }
+}

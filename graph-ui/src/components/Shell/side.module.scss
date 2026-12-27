@@ -1,0 +1,107 @@
+.side {
+    position: sticky;
+    top: var(--workbench-header-height);
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: 14px;
+    align-self: flex-start;
+    width: 244px;
+    height: calc(100vh - var(--workbench-header-height));
+    padding: 16px 12px 10px;
+    border-right: 1px solid var(--workbench-color-border);
+    background: var(--workbench-color-surface);
+    overflow-y: auto;
+}
+
+.folded {
+    width: 64px;
+    padding-inline: 10px;
+}
+
+.pages {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    a {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        min-height: 44px;
+        padding: 7px 10px;
+        border-radius: 10px;
+        color: var(--workbench-color-text);
+        line-height: 1.35;
+
+        > :global(.anticon) {
+            flex: none;
+            justify-content: center;
+            width: 22px;
+            color: var(--workbench-color-text-secondary);
+            font-size: 18px;
+        }
+
+        > span:not(:global(.anticon)) {
+            min-width: 0;
+        }
+
+        strong {
+            display: block;
+            font-weight: 500;
+        }
+
+        small {
+            display: block;
+            color: var(--workbench-color-text-secondary);
+            font-size: 12px;
+        }
+
+        &:hover {
+            background: var(--workbench-color-surface-muted);
+        }
+
+        &:focus-visible {
+            outline: none;
+            box-shadow: var(--workbench-focus-ring);
+        }
+
+        &[aria-current] {
+            background: var(--workbench-color-brand-soft);
+            color: var(--workbench-color-brand-strong);
+
+            strong {
+                font-weight: 600;
+            }
+
+            > :global(.anticon) {
+                color: var(--workbench-color-brand);
+            }
+        }
+    }
+}
+
+.fold:global(.ant-btn) {
+    align-self: flex-start;
+    margin-top: auto;
+    color: var(--workbench-color-text-secondary);
+}
+
+.folded .fold {
+    align-self: center;
+}
+
+.drawer {
+    display: grid;
+    gap: 18px;
+
+    h2 {
+        margin: 0 0 6px;
+        padding-inline: 10px;
+        color: var(--workbench-color-text-secondary);
+        font-size: 13px;
+        font-weight: 600;
+    }
+}

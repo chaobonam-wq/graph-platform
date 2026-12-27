@@ -1,0 +1,11 @@
+Graph Platform
+
+The server (graph-server/), the documents and the sample data are an independent work.
+No licence is granted for them: all rights are reserved by the owner of the project.
+
+The web interface (graph-ui/) is a modified copy of the Hubble frontend from Apache HugeGraph.
+That code stays under the licence of its authors, the Apache License, Version 2.0. The licence, notice and
+list of changes are in graph-ui/LICENSE and graph-ui/NOTICE, and must go with every copy of the interface.
+
+Every library in the packaged server, with its version and licence, is listed in
+META-INF/sbom/application.cdx.json inside the jar (CycloneDX).

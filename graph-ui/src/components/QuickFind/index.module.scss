@@ -1,0 +1,153 @@
+.find {
+    position: relative;
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    max-width: 440px;
+
+    kbd {
+        padding: 0 7px;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        border-radius: 5px;
+        color: rgba(255, 255, 255, 0.85);
+        font: inherit;
+        font-size: 12px;
+        line-height: 18px;
+    }
+
+    // Ô nhỏ nằm trên thanh màu đậm ở đầu trang.
+    &:not(.large) :global(.ant-input-affix-wrapper) {
+        border-color: transparent;
+        background: rgba(255, 255, 255, 0.14);
+        color: #fff;
+
+        &:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        :global(.ant-input) {
+            background: transparent;
+            color: #fff;
+
+            &::placeholder {
+                color: rgba(255, 255, 255, 0.82);
+            }
+        }
+
+        &:focus-within {
+            background: #fff;
+            color: var(--workbench-color-text);
+
+            :global(.ant-input) {
+                color: var(--workbench-color-text);
+
+                &::placeholder {
+                    color: var(--workbench-color-text-tertiary);
+                }
+            }
+
+            kbd {
+                visibility: hidden;
+            }
+        }
+    }
+
+    ul {
+        position: absolute;
+        z-index: 5;
+        top: calc(100% + 6px);
+        right: 0;
+        left: 0;
+        max-height: 70vh;
+        margin: 0;
+        padding: 6px;
+        overflow-y: auto;
+        border: 1px solid var(--workbench-color-border);
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 16px 40px rgba(6, 50, 54, 0.2);
+        color: var(--workbench-color-text);
+        line-height: 1.5;
+        list-style: none;
+        text-align: left;
+    }
+
+    li {
+        display: grid;
+        grid-template-columns: 18px minmax(0, 1fr) auto;
+        gap: 0 8px;
+        align-items: center;
+        padding: 8px 10px;
+        border-radius: 8px;
+        cursor: pointer;
+
+        &[aria-selected='true'] {
+            background: var(--workbench-color-brand-soft);
+        }
+
+        i {
+            justify-self: center;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #8aa0a3;
+        }
+
+        :global(.anticon) {
+            color: var(--workbench-color-brand);
+        }
+
+        strong {
+            overflow: hidden;
+            font-weight: 600;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        span:not(:global(.anticon)),
+        small {
+            color: var(--workbench-color-text-secondary);
+            font-size: 13px;
+        }
+
+        small {
+            grid-column: 2 / -1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+    }
+}
+
+.large {
+    max-width: 860px;
+
+    :global(.ant-input-affix-wrapper) {
+        flex: 1;
+        min-width: 0;
+        min-height: 52px;
+        font-size: 16px;
+    }
+
+    > :global(.ant-btn) {
+        height: 52px;
+        padding-inline: 24px;
+        font-weight: 600;
+    }
+
+    @media (max-width: 700px) {
+        flex-wrap: wrap;
+
+        :global(.ant-input-affix-wrapper) {
+            flex-basis: 100%;
+        }
+
+        > :global(.ant-btn) {
+            flex: 1;
+        }
+
+        ul {
+            top: 58px;
+        }
+    }
+}

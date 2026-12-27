@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" font-family="'Be Vietnam Pro','Segoe UI',Roboto,Arial,sans-serif">
+<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4a6064"/></marker></defs>
+<rect width="960" height="470" fill="#ffffff"/>
+<text x="480" y="28" font-size="15.5" text-anchor="middle" fill="#16282b" font-weight="700">Bấm “Tạo không gian” trên màn hình thì đi qua năm chỗ</text>
+<rect x="60" y="50" width="190" height="60" rx="9" fill="#ffffff" stroke="#8a9da0" stroke-width="1.4"/>
+<text x="155" y="85" font-size="16" text-anchor="middle" fill="#16282b" font-weight="700">Màn hình</text>
+<circle cx="60" cy="50" r="12" fill="#f5b921"/>
+<text x="60" y="55" font-size="13" text-anchor="middle" fill="#16282b" font-weight="700">1</text>
+<text x="276" y="76" font-size="13.5" text-anchor="start" fill="#0b6e75" font-weight="700">graph-ui/src/pages/GraphSpace/EditLayer.js</text>
+<text x="276" y="96" font-size="13.5" text-anchor="start" fill="#16282b">thu thập tên, mô tả; gửi POST /graphspaces</text>
+<rect x="60" y="132" width="190" height="60" rx="9" fill="#eef1f2" stroke="#64797d" stroke-width="1.4"/>
+<text x="155" y="167" font-size="16" text-anchor="middle" fill="#16282b" font-weight="700">Controller</text>
+<circle cx="60" cy="132" r="12" fill="#f5b921"/>
+<text x="60" y="137" font-size="13" text-anchor="middle" fill="#16282b" font-weight="700">2</text>
+<text x="276" y="158" font-size="13.5" text-anchor="start" fill="#0b6e75" font-weight="700">catalog/web/SpaceController.java</text>
+<text x="276" y="178" font-size="13.5" text-anchor="start" fill="#16282b">nhận JSON, ghi rõ ai được gọi, không có luật nào ở đây</text>
+<polyline points="155,110 155,132" fill="none" stroke="#4a6064" stroke-width="1.7" marker-end="url(#m)"/>
+<rect x="60" y="214" width="190" height="60" rx="9" fill="#e2f2f2" stroke="#0b6e75" stroke-width="1.4"/>
+<text x="155" y="249" font-size="16" text-anchor="middle" fill="#16282b" font-weight="700">Service</text>
+<circle cx="60" cy="214" r="12" fill="#f5b921"/>
+<text x="60" y="219" font-size="13" text-anchor="middle" fill="#16282b" font-weight="700">3</text>
+<text x="276" y="240" font-size="13.5" text-anchor="start" fill="#0b6e75" font-weight="700">catalog/application/SpaceService.java</text>
+<text x="276" y="260" font-size="13.5" text-anchor="start" fill="#16282b">luật: tên đúng kiểu, không trùng; mở giao dịch; tạo vai trò mặc định</text>
+<polyline points="155,192 155,214" fill="none" stroke="#4a6064" stroke-width="1.7" marker-end="url(#m)"/>
+<rect x="60" y="296" width="190" height="60" rx="9" fill="#fdeede" stroke="#c4600a" stroke-width="1.4"/>
+<text x="155" y="331" font-size="16" text-anchor="middle" fill="#16282b" font-weight="700">Repository</text>
+<circle cx="60" cy="296" r="12" fill="#f5b921"/>
+<text x="60" y="301" font-size="13" text-anchor="middle" fill="#16282b" font-weight="700">4</text>
+<text x="276" y="322" font-size="13.5" text-anchor="start" fill="#0b6e75" font-weight="700">catalog/persistence/SpaceRepository.java</text>
+<text x="276" y="342" font-size="13.5" text-anchor="start" fill="#16282b">chỉ là một interface, Spring tự viết câu SQL</text>
+<polyline points="155,274 155,296" fill="none" stroke="#4a6064" stroke-width="1.7" marker-end="url(#m)"/>
+<rect x="60" y="378" width="190" height="60" rx="9" fill="#e6eefb" stroke="#2f5fb8" stroke-width="1.4"/>
+<text x="155" y="413" font-size="16" text-anchor="middle" fill="#16282b" font-weight="700">Bảng SQL</text>
+<circle cx="60" cy="378" r="12" fill="#f5b921"/>
+<text x="60" y="383" font-size="13" text-anchor="middle" fill="#16282b" font-weight="700">5</text>
+<text x="276" y="404" font-size="13.5" text-anchor="start" fill="#0b6e75" font-weight="700">bảng space</text>
+<text x="276" y="424" font-size="13.5" text-anchor="start" fill="#16282b">thêm một dòng</text>
+<polyline points="155,356 155,378" fill="none" stroke="#4a6064" stroke-width="1.7" marker-end="url(#m)"/>
+<polyline points="60,408 26,408 26,80 60,80" fill="none" stroke="#4a6064" stroke-width="1.7" stroke-dasharray="6 4" marker-end="url(#m)"/>
+<text transform="translate(18 244) rotate(-90)" text-anchor="middle" font-size="12.5" fill="#4a6064">kết quả đi ngược lại đúng đường cũ</text>
+</svg>

@@ -1,0 +1,94 @@
+{
+    "home": {
+        "my": "Hồ sơ của tôi",
+        "title": "Bạn muốn tìm gì?",
+        "find": "Tìm",
+        "searching_in": "Đang tìm trong đồ thị “{{graph}}”. Muốn đổi thì chọn đồ thị khác ở đầu trang.",
+        "actions": {
+            "title": "Bạn làm được gì",
+            "explore": {
+                "title": "Tìm dữ liệu",
+                "about": "Gõ một cái tên, xem thông tin và nó liên quan tới ai, tới cái gì"
+            },
+            "ask": {
+                "title": "Hỏi đáp",
+                "about": "Hỏi bằng lời thường, AI trả lời dựa trên dữ liệu của bạn"
+            },
+            "add": {
+                "title": "Nhập dữ liệu",
+                "about": "Đưa dữ liệu từ file Excel, CSV hoặc từ cơ sở dữ liệu có sẵn vào đồ thị"
+            },
+            "graphs": {
+                "title": "Quản lý đồ thị",
+                "about": "Tạo đồ thị mới, thử với dữ liệu mẫu, sửa cấu trúc",
+                "about_looking": "Xem các đồ thị bạn được dùng và cấu trúc của chúng"
+            },
+            "analyse": {
+                "title": "Tìm mối liên hệ",
+                "about": "Đường đi giữa hai người, nhóm thân thiết, ai quan trọng nhất"
+            },
+            "guide": {
+                "title": "Hướng dẫn sử dụng",
+                "about": "Từng bước một, có hình chụp màn hình"
+            }
+        },
+        "graphs": {
+            "title": "Đồ thị của bạn",
+            "current": "Đang chọn",
+            "uncounted": "Chưa đếm số lượng",
+            "count": "{{vertices}} đối tượng, {{edges}} quan hệ",
+            "open": "Xem dữ liệu",
+            "ask": "Hỏi đáp",
+            "none": "Bạn chưa có đồ thị nào",
+            "create": "Tạo đồ thị đầu tiên",
+            "all": "Xem cả {{count}} đồ thị"
+        },
+        "what": {
+            "title": "Đồ thị là gì?",
+            "vertex": "Đỉnh là một đối tượng: một người, một công ty, một món hàng. Mỗi đỉnh có thông tin riêng như tên, tuổi.",
+            "edge": "Cạnh là một quan hệ giữa hai đối tượng: người này làm ở công ty kia.",
+            "schema": "Cấu trúc (schema) là bản khai báo đồ thị được chứa những loại đỉnh nào, loại cạnh nào.",
+            "example": "Ví dụ: Bình làm ở Sao Mai",
+            "relation": "làm ở",
+            "person": "Bình (người)",
+            "company": "Sao Mai (công ty)"
+        },
+        "hello": "Chào {{name}}, bạn cần tìm gì?",
+        "try": "Hỏi thử:",
+        "recent": "Vừa xem"
+    },
+    "shell": {
+        "area": {
+            "find": "Tra cứu",
+            "data": "Dữ liệu",
+            "analysis": "Phân tích",
+            "admin": "Quản trị"
+        },
+        "areas": "Các khu việc",
+        "fold": "Thu gọn",
+        "graph": "Đồ thị đang xem",
+        "about": {
+            "navigation": "Tìm, hỏi, vừa xem",
+            "explore": "Xem hồ sơ và quan hệ",
+            "ask": "Hỏi AI bằng lời thường",
+            "graphspace": "Tạo, sửa, xem đồ thị",
+            "task": "Excel, CSV, cơ sở dữ liệu",
+            "source": "File và kết nối đã lưu",
+            "schema": "Dùng lại cho đồ thị mới",
+            "documents": "Để AI đọc và trích dẫn",
+            "proposals": "AI đọc văn bản, bạn duyệt",
+            "gremlin": "Hỏi bằng lời hoặc viết lệnh",
+            "algorithms": "Đường đi, nhóm, xếp hạng",
+            "asyncTasks": "Theo dõi việc chạy lâu",
+            "operations": "Máy chủ, sao lưu, nhật ký",
+            "account": "Ai được xem, được sửa",
+            "ai-settings": "Chọn mô hình trả lời"
+        },
+        "find": {
+            "placeholder": "Gõ tên để tìm, hoặc gõ câu hỏi",
+            "ask": "Hỏi AI: “{{text}}”",
+            "all": "Xem mọi kết quả của “{{text}}”",
+            "ask_button": "Hỏi AI"
+        }
+    }
+}

@@ -1,0 +1,5 @@
+Bản tin nội bộ (tài liệu mẫu, dữ liệu giả)
+
+Phạm Quốc Bảo và Hoàng Minh Châu vừa tham gia dự án Chợ Trực Tuyến. Dự án này do Trần Văn Hùng phụ trách và dự kiến xong vào tháng 6 năm 2027.
+Vũ Đức Anh phụ trách dự án Kho Thông Minh, cùng làm có Đặng Ngọc Mai và Bùi Thanh Tùng.
+Khách hàng của dự án Kho Thông Minh là công ty Vận Tải Sông Hàn ở Đà Nẵng.

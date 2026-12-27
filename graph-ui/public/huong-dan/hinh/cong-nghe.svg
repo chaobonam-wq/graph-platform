@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" font-family="'Be Vietnam Pro','Segoe UI',Roboto,Arial,sans-serif">
+<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4a6064"/></marker></defs>
+<rect width="960" height="600" fill="#ffffff"/>
+<rect x="20" y="20" width="920" height="100" rx="12" fill="#fbfdfd" stroke="#0b7f3f" stroke-width="1.6"/>
+<text x="36" y="64" font-size="15" text-anchor="start" fill="#0b7f3f" font-weight="700">Trình duyệt</text>
+<text x="36" y="84" font-size="12.5" text-anchor="start" fill="#4a6064">thứ bạn nhìn thấy</text>
+<rect x="210" y="38" width="132" height="64" rx="9" fill="#e5f4ea" stroke="#0b7f3f" stroke-width="1.4"/>
+<text x="276" y="66" font-size="14" text-anchor="middle" fill="#16282b" font-weight="700">React 19</text>
+<text x="276" y="85" font-size="13" text-anchor="middle" fill="#4a6064">dựng trang</text>
+<rect x="354" y="38" width="132" height="64" rx="9" fill="#e5f4ea" stroke="#0b7f3f" stroke-width="1.4"/>
+<text x="420" y="66" font-size="14" text-anchor="middle" fill="#16282b" font-weight="700">Ant Design</text>
+<text x="420" y="85" font-size="13" text-anchor="middle" fill="#4a6064">nút, bảng, ô nhập</text>
+<rect x="498" y="38" width="132" height="64" rx="9" fill="#e5f4ea" stroke="#0b7f3f" stroke-width="1.4"/>
+<text x="564" y="66" font-size="14" text-anchor="middle" fill="#16282b" font-weight="700">G6, three.js</text>
+<text x="564" y="85" font-size="13" text-anchor="middle" fill="#4a6064">vẽ đồ thị 2D, 3D</text>
+<rect x="642" y="38" width="132" height="64" rx="9" fill="#e5f4ea" stroke="#0b7f3f" stroke-width="1.4"/>
+<text x="708" y="66" font-size="14" text-anchor="middle" fill="#16282b" font-weight="700">CodeMirror</text>
+<text x="708" y="85" font-size="13" text-anchor="middle" fill="#4a6064">ô viết câu lệnh</text>
+<rect x="786" y="38" width="132" height="64" rx="9" fill="#e5f4ea" stroke="#0b7f3f" stroke-width="1.4"/>
+<text x="852" y="66" font-size="14" text-anchor="middle" fill="#16282b" font-weight="700">ECharts</text>
+<text x="852" y="85" font-size="13" text-anchor="middle" fill="#4a6064">biểu đồ</text>
+<rect x="20" y="134" width="920" height="100" rx="12" fill="#fbfdfd" stroke="#0b6e75" stroke-width="1.6"/>
+<text x="36" y="178" font-size="15" text-anchor="start" fill="#0b6e75" font-weight="700">Máy chủ</text>
+<text x="36" y="198" font-size="12.5" text-anchor="start" fill="#4a6064">xử lý mọi việc</text>
+<rect x="210" y="152" width="132" height="64" rx="9" fill="#e2f2f2" stroke="#0b6e75" stroke-width="1.4"/>
+<text x="276" y="180" font-size="14" text-anchor="middle" fill="#16282b" font-weight="700">Java 25</text>
+<text x="276" y="199" font-size="13" text-anchor="middle" fill="#4a6064">ngôn ngữ</text>
+<rect x="354" y="152" width="132" height="64" rx="9" fill="#e2f2f2" stroke="#0b6e75" stroke-width="1.4"/>
+<text x="420" y="180" font-size="14" text-anchor="middle" fill="#16282b" font-weight="700">Spring Boot 4</text>
+<text x="420" y="199" font-size="13" text-anchor="middle" fill="#4a6064">khung ứng dụng</text>
+<rect x="498" y="152" width="132" height="64" rx="9" fill="#e2f2f2" stroke="#0b6e75" stroke-width="1.4"/>
+<text x="564" y="180" font-size="14" text-anchor="middle" fill="#16282b" font-weight="700">TinkerPop</text>
+<text x="564" y="199" font-size="13" text-anchor="middle" fill="#4a6064">chạy Gremlin</text>
+<rect x="642" y="152" width="132" height="64" rx="9" fill="#e2f2f2" stroke="#0b6e75" stroke-width="1.4"/>
+<text x="708" y="180" font-size="14" text-anchor="middle" fill="#16282b" font-weight="700">Cypher</text>
+<text x="708" y="199" font-size="13" text-anchor="middle" fill="#4a6064">tự viết</text>
+<rect x="786" y="152" width="132" height="64" rx="9" fill="#e2f2f2" stroke="#0b6e75" stroke-width="1.4"/>
+<text x="852" y="180" font-size="14" text-anchor="middle" fill="#16282b" font-weight="700">Spring AI</text>
+<text x="852" y="199" font-size="13" text-anchor="middle" fill="#4a6064">gọi mô hình AI</text>
+<rect x="20" y="248" width="920" height="100" rx="12" fill="#fbfdfd" stroke="#2f5fb8" stroke-width="1.6"/>
+<text x="36" y="292" font-size="15" text-anchor="start" fill="#2f5fb8" font-weight="700">Cất giữ</text>
+<text x="36" y="312" font-size="12.5" text-anchor="start" fill="#4a6064">dữ liệu trên ổ đĩa</text>
+<rect x="210" y="266" width="168" height="64" rx="9" fill="#e6eefb" stroke="#2f5fb8" stroke-width="1.4"/>
+<text x="294" y="294" font-size="14" text-anchor="middle" fill="#16282b" font-weight="700">RocksDB</text>
+<text x="294" y="313" font-size="13" text-anchor="middle" fill="#4a6064">đỉnh và cạnh</text>
+<rect x="390" y="266" width="168" height="64" rx="9" fill="#e6eefb" stroke="#2f5fb8" stroke-width="1.4"/>
+<text x="474" y="294" font-size="14" text-anchor="middle" fill="#16282b" font-weight="700">H2, PostgreSQL</text>
+<text x="474" y="313" font-size="13" text-anchor="middle" fill="#4a6064">các bảng SQL</text>
+<rect x="570" y="266" width="168" height="64" rx="9" fill="#e6eefb" stroke="#2f5fb8" stroke-width="1.4"/>
+<text x="654" y="294" font-size="14" text-anchor="middle" fill="#16282b" font-weight="700">Lucene</text>
+<text x="654" y="313" font-size="13" text-anchor="middle" fill="#4a6064">tìm trong tài liệu</text>
+<rect x="750" y="266" width="168" height="64" rx="9" fill="#e6eefb" stroke="#2f5fb8" stroke-width="1.4"/>
+<text x="834" y="294" font-size="14" text-anchor="middle" fill="#16282b" font-weight="700">Flyway</text>
+<text x="834" y="313" font-size="13" text-anchor="middle" fill="#4a6064">nâng cấp bảng</text>
+<rect x="20" y="362" width="920" height="100" rx="12" fill="#fbfdfd" stroke="#64797d" stroke-width="1.6"/>
+<text x="36" y="406" font-size="15" text-anchor="start" fill="#64797d" font-weight="700">Khi cần thêm</text>
+<text x="36" y="426" font-size="12.5" text-anchor="start" fill="#4a6064">mặc định tắt</text>
+<rect x="210" y="380" width="132" height="64" rx="9" fill="#eef1f2" stroke="#64797d" stroke-width="1.4"/>
+<text x="276" y="408" font-size="14" text-anchor="middle" fill="#16282b" font-weight="700">Ratis</text>
+<text x="276" y="427" font-size="13" text-anchor="middle" fill="#4a6064">nhiều máy chủ</text>
+<rect x="354" y="380" width="132" height="64" rx="9" fill="#eef1f2" stroke="#64797d" stroke-width="1.4"/>
+<text x="420" y="408" font-size="14" text-anchor="middle" fill="#16282b" font-weight="700">Redis</text>
+<text x="420" y="427" font-size="13" text-anchor="middle" fill="#4a6064">phiên đăng nhập</text>
+<rect x="498" y="380" width="132" height="64" rx="9" fill="#eef1f2" stroke="#64797d" stroke-width="1.4"/>
+<text x="564" y="408" font-size="14" text-anchor="middle" fill="#16282b" font-weight="700">Kafka</text>
+<text x="564" y="427" font-size="13" text-anchor="middle" fill="#4a6064">nhập và gửi tin</text>
+<rect x="642" y="380" width="132" height="64" rx="9" fill="#eef1f2" stroke="#64797d" stroke-width="1.4"/>
+<text x="708" y="408" font-size="14" text-anchor="middle" fill="#16282b" font-weight="700">OpenID Connect</text>
+<text x="708" y="427" font-size="13" text-anchor="middle" fill="#4a6064">tài khoản công ty</text>
+<rect x="786" y="380" width="132" height="64" rx="9" fill="#eef1f2" stroke="#64797d" stroke-width="1.4"/>
+<text x="852" y="408" font-size="14" text-anchor="middle" fill="#16282b" font-weight="700">Prometheus</text>
+<text x="852" y="427" font-size="13" text-anchor="middle" fill="#4a6064">theo dõi</text>
+<rect x="20" y="476" width="920" height="100" rx="12" fill="#fbfdfd" stroke="#c4600a" stroke-width="1.6"/>
+<text x="36" y="520" font-size="15" text-anchor="start" fill="#c4600a" font-weight="700">Công cụ làm ra</text>
+<text x="36" y="540" font-size="12.5" text-anchor="start" fill="#4a6064">chỉ người viết mã dùng</text>
+<rect x="210" y="494" width="132" height="64" rx="9" fill="#fdeede" stroke="#c4600a" stroke-width="1.4"/>
+<text x="276" y="522" font-size="14" text-anchor="middle" fill="#16282b" font-weight="700">Maven</text>
+<text x="276" y="541" font-size="13" text-anchor="middle" fill="#4a6064">đóng gói máy chủ</text>
+<rect x="354" y="494" width="132" height="64" rx="9" fill="#fdeede" stroke="#c4600a" stroke-width="1.4"/>
+<text x="420" y="522" font-size="14" text-anchor="middle" fill="#16282b" font-weight="700">Vite, pnpm</text>
+<text x="420" y="541" font-size="13" text-anchor="middle" fill="#4a6064">đóng gói giao diện</text>
+<rect x="498" y="494" width="132" height="64" rx="9" fill="#fdeede" stroke="#c4600a" stroke-width="1.4"/>
+<text x="564" y="522" font-size="14" text-anchor="middle" fill="#16282b" font-weight="700">JUnit, Jest</text>
+<text x="564" y="541" font-size="13" text-anchor="middle" fill="#4a6064">kiểm thử</text>
+<rect x="642" y="494" width="132" height="64" rx="9" fill="#fdeede" stroke="#c4600a" stroke-width="1.4"/>
+<text x="708" y="522" font-size="14" text-anchor="middle" fill="#16282b" font-weight="700">Spring Modulith</text>
+<text x="708" y="541" font-size="13" text-anchor="middle" fill="#4a6064">canh ranh giới</text>
+<rect x="786" y="494" width="132" height="64" rx="9" fill="#fdeede" stroke="#c4600a" stroke-width="1.4"/>
+<text x="852" y="522" font-size="14" text-anchor="middle" fill="#16282b" font-weight="700">SpotBugs</text>
+<text x="852" y="541" font-size="13" text-anchor="middle" fill="#4a6064">soi lỗi hay gặp</text>
+</svg>

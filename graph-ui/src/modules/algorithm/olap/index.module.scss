@@ -1,0 +1,21 @@
+.about { margin: 0 0 12px; color: var(--workbench-color-text-secondary); font-size: 12px; line-height: 1.5; }
+
+.result { box-sizing: border-box; display: flex; flex: 1; flex-direction: column; gap: 12px; min-width: 0; padding: 12px;
+  overflow: auto; border: 1px solid var(--workbench-color-border); background: #fff; }
+.header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+/* Mỗi mục giữ nguyên bề rộng của nó: xếp thành bảng thì một mục dài làm con số bên cạnh bị ngắt giữa chừng. */
+.facts { display: flex; flex-wrap: wrap; gap: 4px 28px; margin: 0;
+  > div { display: flex; gap: 6px; min-width: 0; }
+  dt { flex: none; color: var(--workbench-color-text-secondary); }
+  dd { min-width: 0; margin: 0; overflow-wrap: anywhere; } }
+.runs { flex: 1; min-width: 200px; max-width: 520px; }
+.kind { flex: none; width: 180px; max-width: 100%; }
+.center { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-height: 240px; }
+/* Không co lại, nếu không thì bảng tràn xuống đè lên dòng chữ bên dưới. */
+.panes { display: grid; flex: 1 0 auto; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.canvas { min-height: 280px; min-width: 0; border: 1px solid var(--workbench-color-border); }
+
+@media (max-width: 900px) {
+  .panes { grid-template-columns: minmax(0, 1fr); }
+  .canvas { height: 320px; }
+}

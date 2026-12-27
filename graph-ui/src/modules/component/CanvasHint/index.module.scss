@@ -1,0 +1,20 @@
+/* Nằm giữa hình thu nhỏ bên trái và số đỉnh, số cạnh bên phải; không chắn chuột của khung vẽ. */
+.hint {
+    position: absolute;
+    right: calc(196px + var(--panel-width, 0px));
+    bottom: 8px;
+    left: 196px;
+    margin: 0;
+    color: var(--workbench-color-text-tertiary);
+    font-size: 12px;
+    text-align: center;
+    pointer-events: none;
+    container-type: inline-size;
+
+    /* Khoảng trống còn lại hẹp thì dòng này xuống ba bốn dòng và đè lên đỉnh. */
+    @container (max-width: 340px) {
+        span {
+            display: none;
+        }
+    }
+}

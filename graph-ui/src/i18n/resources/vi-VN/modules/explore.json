@@ -1,0 +1,77 @@
+{
+    "explore": {
+        "title": "Tìm dữ liệu",
+        "placeholder": "Gõ tên cần tìm, có dấu hay không dấu đều được",
+        "kinds": "Loại",
+        "every_kind": "Tất cả",
+        "incomplete": "Dữ liệu rất nhiều nên có thể còn thiếu kết quả. Hãy gõ tên đầy đủ hơn.",
+        "results": "Kết quả tìm",
+        "nothing": "Không thấy gì khớp với “{{text}}”",
+        "empty_graph": "Đồ thị này chưa có dữ liệu",
+        "add_data": "Nhập dữ liệu",
+        "more": "Xem thêm",
+        "detail": "Chi tiết",
+        "pick": "Chọn một dòng ở bên trái để xem hồ sơ và các quan hệ",
+        "question": "Kể những gì biết về {{name}}",
+        "ask": "Hỏi AI về mục này",
+        "show_all": "Xem hết {{count}}",
+        "alone": "Chưa có quan hệ nào",
+        "truncated": "Đang hiện {{count}} dòng đầu.",
+        "picture": "Hình vẽ",
+        "picture_note": "Bấm vào một hình tròn để chuyển sang xem nó",
+        "talk": {
+            "title": "AI trả lời về {{name}}",
+            "placeholder": "Hỏi thêm về {{name}}",
+            "others": "Còn {{kind}} nào khác {{relation}} {{name}}?",
+            "wider": "Hỏi về cả đồ thị",
+            "close": "Đóng",
+            "check": "AI có thể sai, hãy đối chiếu với thông tin bên dưới."
+        },
+        "vertex_input": {
+            "none": "Không thấy đỉnh nào"
+        },
+        "show_some": "Xem {{count}} dòng đầu",
+        "similar": {
+            "find": "Tìm {{kind}} giống",
+            "title": "Giống {{name}}",
+            "close": "Đóng danh sách giống nhau",
+            "by": "Giống về:",
+            "aspect": {
+                "RELATIONS": "Quan hệ",
+                "ACTIVITY": "Hoạt động",
+                "TRAITS": "Đặc điểm"
+            },
+            "about": {
+                "RELATIONS": "Cùng liên quan tới những người, những nơi như nhau: cùng gọi cho một người, cùng làm một công ty",
+                "ACTIVITY": "Làm những việc như nhau và nhiều ngang nhau: mấy cuộc gọi, mấy lần chuyển tiền, mỗi lần bao nhiêu. Việc làm qua số điện thoại, tài khoản của mình cũng được tính",
+                "TRAITS": "Thông tin của chính nó: tuổi, nghề nghiệp, thu nhập. Không so tên và mã"
+            },
+            "first": "Lần đầu dùng, máy phải đọc cả đồ thị một lượt. Việc này chạy ở nền, thường chỉ mất vài giây.",
+            "prepare": "Bắt đầu",
+            "preparing": "Đang đọc cả đồ thị. Xong thì kết quả tự hiện ra ở đây.",
+            "failed": "Lần tính gần nhất không xong: {{reason}}",
+            "unknown": "{{name}} được thêm vào sau lần tính gần nhất.",
+            "again": "Tính lại",
+            "none": "Không có {{kind}} nào giống.",
+            "computed": "Theo dữ liệu lúc {{time}}.",
+            "direct": "Nối thẳng với nhau",
+            "shared": "Cùng liên quan tới",
+            "others": "và {{count}} mục khác",
+            "alike": "Số quan hệ ngang nhau",
+            "mean": "{{property}} trung bình {{value}}",
+            "outgoing": "chiều đi",
+            "incoming": "chiều đến"
+        },
+        "tab": {
+            "profile": "Hồ sơ",
+            "timeline": "Dòng thời gian",
+            "map": "Bản đồ quan hệ",
+            "similar": "{{kind}} tương tự"
+        },
+        "timeline": {
+            "none": "Chưa có việc nào ghi ngày tháng",
+            "partly": "Mục này có rất nhiều quan hệ, ở đây chỉ gồm phần đầu của mỗi loại."
+        },
+        "back": "Về danh sách"
+    }
+}

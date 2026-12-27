@@ -1,0 +1,71 @@
+{
+  "vertices": {
+    "nhân vật": [
+      {"tên": "Thúy Kiều", "giới tính": "nữ", "vai": "con gái đầu lòng nhà họ Vương"},
+      {"tên": "Thúy Vân", "giới tính": "nữ", "vai": "em gái Thúy Kiều"},
+      {"tên": "Vương Quan", "giới tính": "nam", "vai": "em trai út của Thúy Kiều"},
+      {"tên": "Vương Ông", "giới tính": "nam", "vai": "cha của Thúy Kiều"},
+      {"tên": "Vương Bà", "giới tính": "nữ", "vai": "mẹ của Thúy Kiều"},
+      {"tên": "Kim Trọng", "giới tính": "nam", "vai": "người yêu đầu của Thúy Kiều"},
+      {"tên": "Đạm Tiên", "giới tính": "nữ", "vai": "ca nhi đã mất, hiện về báo mộng"},
+      {"tên": "Mã Giám Sinh", "giới tính": "nam", "vai": "kẻ mua Kiều cho lầu xanh"},
+      {"tên": "Tú Bà", "giới tính": "nữ", "vai": "chủ lầu xanh ở Lâm Tri"},
+      {"tên": "Sở Khanh", "giới tính": "nam", "vai": "kẻ lừa Kiều bỏ trốn"},
+      {"tên": "Thúc Sinh", "giới tính": "nam", "vai": "người chuộc Kiều khỏi lầu xanh"},
+      {"tên": "Hoạn Thư", "giới tính": "nữ", "vai": "vợ cả của Thúc Sinh"},
+      {"tên": "Giác Duyên", "giới tính": "nữ", "vai": "sư trụ trì Chiêu Ẩn am"},
+      {"tên": "Bạc Bà", "giới tính": "nữ", "vai": "kẻ lừa gả Kiều cho Bạc Hạnh"},
+      {"tên": "Bạc Hạnh", "giới tính": "nam", "vai": "kẻ bán Kiều vào lầu xanh lần thứ hai"},
+      {"tên": "Từ Hải", "giới tính": "nam", "vai": "anh hùng chuộc Kiều và cưới nàng"},
+      {"tên": "Hồ Tôn Hiến", "giới tính": "nam", "vai": "quan tổng đốc dụ Từ Hải ra hàng"}
+    ],
+    "nơi chốn": [
+      {"tên": "Lâm Tri", "ghi chú": "nơi có lầu xanh của Tú Bà"},
+      {"tên": "Vô Tích", "ghi chú": "quê của Thúc Sinh"},
+      {"tên": "Chiêu Ẩn am", "ghi chú": "chùa của Giác Duyên"},
+      {"tên": "Châu Thai", "ghi chú": "nơi Kiều gặp Từ Hải"},
+      {"tên": "sông Tiền Đường", "ghi chú": "nơi Kiều gieo mình và được cứu"}
+    ]
+  },
+  "edges": {
+    "sinh ra": [
+      {"from": "Vương Ông", "to": "Thúy Kiều"}, {"from": "Vương Ông", "to": "Thúy Vân"},
+      {"from": "Vương Ông", "to": "Vương Quan"}, {"from": "Vương Bà", "to": "Thúy Kiều"},
+      {"from": "Vương Bà", "to": "Thúy Vân"}, {"from": "Vương Bà", "to": "Vương Quan"}
+    ],
+    "là anh chị của": [
+      {"from": "Thúy Kiều", "to": "Thúy Vân"}, {"from": "Thúy Kiều", "to": "Vương Quan"},
+      {"from": "Thúy Vân", "to": "Vương Quan"}
+    ],
+    "yêu": [
+      {"from": "Kim Trọng", "to": "Thúy Kiều"}, {"from": "Thúy Kiều", "to": "Kim Trọng"},
+      {"from": "Thúc Sinh", "to": "Thúy Kiều"}, {"from": "Từ Hải", "to": "Thúy Kiều"}
+    ],
+    "kết duyên với": [
+      {"from": "Vương Ông", "to": "Vương Bà"}, {"from": "Kim Trọng", "to": "Thúy Vân"},
+      {"from": "Thúc Sinh", "to": "Hoạn Thư"}, {"from": "Thúc Sinh", "to": "Thúy Kiều"},
+      {"from": "Từ Hải", "to": "Thúy Kiều"}
+    ],
+    "giúp": [
+      {"from": "Thúc Sinh", "to": "Thúy Kiều", "properties": {"ghi chú": "chuộc khỏi lầu xanh ở Lâm Tri"}},
+      {"from": "Từ Hải", "to": "Thúy Kiều", "properties": {"ghi chú": "chuộc thân, giúp báo ân báo oán"}},
+      {"from": "Giác Duyên", "to": "Thúy Kiều", "properties": {"ghi chú": "cho nương nhờ cửa Phật, cứu ở sông Tiền Đường"}}
+    ],
+    "hãm hại": [
+      {"from": "Mã Giám Sinh", "to": "Thúy Kiều", "properties": {"ghi chú": "giả làm người hỏi vợ để mua về lầu xanh"}},
+      {"from": "Tú Bà", "to": "Thúy Kiều", "properties": {"ghi chú": "ép tiếp khách"}},
+      {"from": "Sở Khanh", "to": "Thúy Kiều", "properties": {"ghi chú": "rủ trốn rồi bỏ mặc"}},
+      {"from": "Hoạn Thư", "to": "Thúy Kiều", "properties": {"ghi chú": "bắt về làm con ở, bắt hầu đàn hầu rượu"}},
+      {"from": "Bạc Bà", "to": "Thúy Kiều"}, {"from": "Bạc Hạnh", "to": "Thúy Kiều"},
+      {"from": "Hồ Tôn Hiến", "to": "Từ Hải", "properties": {"ghi chú": "dụ hàng rồi phục binh giết"}}
+    ],
+    "từng ở": [
+      {"from": "Thúy Kiều", "to": "Lâm Tri"}, {"from": "Thúy Kiều", "to": "Vô Tích"},
+      {"from": "Thúy Kiều", "to": "Chiêu Ẩn am"}, {"from": "Thúy Kiều", "to": "Châu Thai"},
+      {"from": "Thúy Kiều", "to": "sông Tiền Đường"}, {"from": "Tú Bà", "to": "Lâm Tri"},
+      {"from": "Thúc Sinh", "to": "Lâm Tri"}, {"from": "Thúc Sinh", "to": "Vô Tích"},
+      {"from": "Hoạn Thư", "to": "Vô Tích"}, {"from": "Giác Duyên", "to": "Chiêu Ẩn am"},
+      {"from": "Bạc Hạnh", "to": "Châu Thai"}, {"from": "Từ Hải", "to": "Châu Thai"}
+    ]
+  }
+}

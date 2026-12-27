@@ -1,0 +1,16 @@
+QUY ĐỊNH LÀM VIỆC (tài liệu mẫu, dữ liệu giả)
+
+1. Giờ làm việc
+Công ty làm việc từ thứ Hai đến thứ Sáu, sáng từ 8 giờ đến 12 giờ, chiều từ 13 giờ đến 17 giờ. Nhân viên được đến muộn hoặc về sớm tối đa 30 phút nếu báo trước cho trưởng phòng.
+
+2. Nghỉ phép
+Mỗi nhân viên có 12 ngày phép một năm. Cứ đủ 5 năm làm việc thì được cộng thêm 1 ngày. Phép còn lại của năm trước được dùng đến hết ngày 31 tháng 3 năm sau. Muốn nghỉ từ 3 ngày trở lên phải xin trước ít nhất một tuần.
+
+3. Làm việc từ xa
+Nhân viên phòng Kỹ thuật được làm việc từ xa tối đa 2 ngày mỗi tuần. Các phòng khác được 1 ngày mỗi tuần. Ngày thứ Hai mọi người có mặt ở văn phòng.
+
+4. Công tác phí
+Đi công tác trong nước được hỗ trợ 500.000 đồng mỗi ngày tiền ăn, tiền khách sạn tối đa 1.200.000 đồng mỗi đêm. Hóa đơn nộp cho phòng Kế toán trong vòng 10 ngày sau khi về.
+
+5. Thiết bị
+Mỗi nhân viên được cấp một máy tính xách tay. Máy dùng trên 4 năm được đổi máy mới. Làm mất máy phải báo phòng Kỹ thuật ngay trong ngày.

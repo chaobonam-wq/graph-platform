@@ -1,0 +1,25 @@
+target/
+data/
+node_modules/
+/graph-ui/build/
+/graph-ui/coverage/
+
+# Cấu hình và dữ liệu riêng của từng máy
+.env
+.env.*
+!.env.example
+*.key
+*.p12
+*.pfx
+*.jks
+*.log
+*.log.*
+/graph-server/config/application-local.*
+/graph-server/src/main/resources/application-local.*
+
+# Trình soạn thảo
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

@@ -1,0 +1,23 @@
+.row {
+    display: grid;
+    grid-template-columns: minmax(160px, 1fr) minmax(160px, 1fr) minmax(200px, 1.4fr) auto;
+    gap: 0 12px;
+    align-items: end;
+    max-width: 820px;
+}
+
+.remove {
+    margin-bottom: 24px;
+}
+
+.range {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+@media (max-width: 767px) {
+    .row {
+        grid-template-columns: 1fr;
+    }
+}

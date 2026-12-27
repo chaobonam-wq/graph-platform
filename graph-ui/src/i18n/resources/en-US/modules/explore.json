@@ -1,0 +1,77 @@
+{
+  "explore": {
+    "title": "Find data",
+    "placeholder": "Type a name to search, for example: Binh, Sao Mai",
+    "kinds": "Kind",
+    "every_kind": "Everything",
+    "incomplete": "There is a lot of data, so some matches may be missing. Type a longer name.",
+    "results": "Search results",
+    "nothing": "Nothing matches “{{text}}”",
+    "empty_graph": "This graph has no data yet",
+    "add_data": "Add data",
+    "more": "Show more",
+    "detail": "Details",
+    "pick": "Pick a row on the left to see its profile and relations",
+    "question": "Tell me what is known about {{name}}",
+    "ask": "Ask AI about this",
+    "show_all": "Show all {{count}}",
+    "alone": "It has no relations yet",
+    "truncated": "Showing the first {{count}}.",
+    "picture": "Picture",
+    "picture_note": "Click a circle to move to it",
+    "talk": {
+      "title": "AI answers about {{name}}",
+      "placeholder": "Ask something else about {{name}}",
+      "others": "Which other {{kind}} {{relation}} {{name}}?",
+      "wider": "Ask about the whole graph",
+      "close": "Close",
+      "check": "AI can be wrong. Compare with the facts below."
+    },
+    "vertex_input": {
+      "none": "No vertex found"
+    },
+    "show_some": "See the first {{count}}",
+    "similar": {
+      "find": "Find similar {{kind}}",
+      "title": "Similar to {{name}}",
+      "close": "Close the list of similar items",
+      "by": "Similar in:",
+      "aspect": {
+        "RELATIONS": "Relations",
+        "ACTIVITY": "Activity",
+        "TRAITS": "Traits"
+      },
+      "about": {
+        "RELATIONS": "Linked to the same people and places: calling the same person, working at the same company",
+        "ACTIVITY": "Doing the same things about as much: how many calls, how many transfers and how large, including those made through what it owns",
+        "TRAITS": "Its own information: age, job, income. Names and codes are not compared"
+      },
+      "first": "The first time, the server has to read the whole graph once. It runs in the background and usually takes a few seconds.",
+      "prepare": "Start",
+      "preparing": "Reading the whole graph. The results will appear here by themselves.",
+      "failed": "The last calculation failed: {{reason}}",
+      "unknown": "{{name}} was added after the last calculation.",
+      "again": "Calculate again",
+      "none": "No similar {{kind}} found.",
+      "computed": "Based on the data at {{time}}.",
+      "direct": "Linked directly",
+      "shared": "Both linked to",
+      "others": "and {{count}} more",
+      "alike": "Relations in similar numbers",
+      "mean": "average {{property}} {{value}}",
+      "outgoing": "outgoing",
+      "incoming": "incoming"
+    },
+    "tab": {
+      "profile": "Profile",
+      "timeline": "Timeline",
+      "map": "Relation map",
+      "similar": "Similar {{kind}}"
+    },
+    "timeline": {
+      "none": "Nothing here has a date",
+      "partly": "There are many relations, so only the first of each kind are shown here."
+    },
+    "back": "Back to the list"
+  }
+}

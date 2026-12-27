@@ -1,0 +1,14 @@
+// Khung của antd là inline, nên đứng một mình trong trang thì phần chữ ngay dưới nó bị đẩy ra ngoài khung trắng.
+.drop {
+    display: block;
+}
+
+.icon {
+    color: var(--workbench-color-brand);
+    font-size: 32px;
+}
+
+.note {
+    margin: 0;
+    color: var(--workbench-color-text-secondary);
+}

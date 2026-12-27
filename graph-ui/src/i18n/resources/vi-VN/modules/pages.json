@@ -1,0 +1,673 @@
+{
+    "common": {
+        "add_success": "Đã thêm",
+        "batch_delete": "Xóa mục đã chọn",
+        "create": "Tạo",
+        "delete": "Xóa",
+        "edit": "Sửa",
+        "no": "Không",
+        "operation": "Thao tác",
+        "refresh": "Tải lại",
+        "select_at_least_one": "Hãy chọn ít nhất một mục",
+        "update_success": "Đã cập nhật",
+        "yes": "Có",
+        "action": {
+            "more": "Thao tác khác",
+            "create": "Tạo",
+            "save": "Lưu",
+            "edit": "Sửa",
+            "delete": "Xóa",
+            "cancel": "Hủy",
+            "confirm": "Xác nhận",
+            "add": "Thêm",
+            "refresh": "Tải lại",
+            "retry": "Thử lại",
+            "clear": "Xóa trắng",
+            "back": "Quay lại",
+            "schema_manage": "Mẫu cấu trúc"
+        },
+        "label": {
+            "default": "Mặc định",
+            "view_mode": "Xem dạng thẻ",
+            "list_mode": "Xem dạng danh sách"
+        },
+        "verify": {
+            "yes": "Có",
+            "no": "Không"
+        },
+        "msg": {
+            "success": "Đã xong",
+            "delete_success": "Đã xóa",
+            "operation_failed": "Thao tác bị lỗi. Hãy kiểm tra kết nối tới máy chủ rồi thử lại.",
+            "load_failed": "Không tải được dữ liệu. Hãy kiểm tra kết nối tới máy chủ rồi thử lại.",
+            "select_one": "Hãy chọn ít nhất một mục"
+        },
+        "form": {
+            "required": "Bắt buộc nhập",
+            "max_48": "Tối đa 48 ký tự",
+            "max_128": "Tối đa 128 ký tự"
+        },
+        "drop_file": "Bấm để chọn file, hoặc kéo file thả vào đây",
+        "chosen": {
+            "count": "Đã chọn {{count}} dòng",
+            "working": "Đang làm {{count}} dòng…",
+            "clear": "Bỏ chọn",
+            "refused": "{{count}} trong {{total}} dòng chưa làm được"
+        }
+    },
+    "graphspace": {
+        "title": "Danh sách không gian",
+        "view_mode": "Cách xem không gian",
+        "default_name": "Không gian mặc định",
+        "load": {
+            "unavailable": "Không tải được danh sách không gian.",
+            "retry": "Tải lại không gian"
+        },
+        "create": "Tạo không gian",
+        "empty": "Chưa có không gian nào",
+        "no_matches": "Không có không gian nào khớp với bộ lọc",
+        "search_placeholder": "Tìm theo tên không gian",
+        "delete_confirm": "Xóa không gian {{name}}?",
+        "delete_content": "Xóa rồi không lấy lại được. Các đồ thị bên trong phải được xóa trước.",
+        "col": {
+            "name": "Tên",
+            "auth": "Xác thực",
+            "description": "Mô tả",
+            "operation": "Thao tác"
+        },
+        "auth_yes": "Có",
+        "auth_no": "Không",
+        "form": {
+            "title_edit": "Sửa không gian",
+            "title_create": "Tạo không gian",
+            "id": "Tên kỹ thuật",
+            "name": "Tên không gian",
+            "max_graph": "Số đồ thị tối đa",
+            "description": "Mô tả",
+            "description_placeholder": "Mô tả không gian (không bắt buộc)",
+            "max_graph_placeholder": "ví dụ: 100",
+            "id_placeholder": "Ví dụ: kinh_doanh (không trùng với không gian khác)",
+            "name_placeholder": "Ví dụ: Phòng kinh doanh",
+            "id_help": "Tên dùng trong địa chỉ web và khi phân quyền, không được trùng và không đổi được sau khi tạo. Ví dụ: kinh_doanh",
+            "name_help": "Tên mọi người nhìn thấy, viết tiếng Việt có dấu được",
+            "max_graph_help": "Số đồ thị nhiều nhất trong không gian này. Mặc định là 100",
+            "id_rule": "Bắt đầu bằng chữ thường không dấu, chỉ gồm chữ thường không dấu, số và gạch dưới, tối đa 48 ký tự",
+            "name_rule": "Dùng được tiếng Việt có dấu, tối đa 48 ký tự"
+        },
+        "card": {
+            "enter": "Vào không gian",
+            "vertex": "Đỉnh",
+            "edge": "Cạnh",
+            "daily_update": "Cập nhật mỗi ngày",
+            "daily_snapshot": "Số liệu ngày {{date}}",
+            "statistic_help": "Giải thích số đỉnh và số cạnh",
+            "last_update": "Cập nhật lần cuối: {{date}}",
+            "graph_id": "Tên kỹ thuật: {{name}}",
+            "auth_label": "Xác thực: ",
+            "max_graph": "Số đồ thị tối đa: ",
+            "set_default": "Không gian mặc định",
+            "created": "Tạo ngày"
+        },
+        "about": "Mỗi không gian là một nhóm đồ thị riêng, có thành viên riêng, ví dụ mỗi phòng ban một không gian. Nếu bạn dùng một mình thì không gian mặc định là đủ."
+    },
+    "graph": {
+        "title": "Danh sách đồ thị",
+        "view_mode": "Cách xem danh sách đồ thị",
+        "create": "Tạo đồ thị",
+        "server_upgrade_hint": "Máy chủ này quá cũ nên thiếu một số tính năng. Hãy nâng lên bản mới nhất",
+        "search_placeholder": "Tìm theo tên đồ thị",
+        "unavailable": "Không tải được đồ thị. Hãy kiểm tra kết nối tới máy chủ rồi thử lại.",
+        "set_default_confirm": "Đặt “{{graph}}” làm đồ thị mặc định?",
+        "set_default": {
+            "setting": "Đang đặt đồ thị mặc định...",
+            "success": "Đã đổi đồ thị mặc định"
+        },
+        "delete_confirm": {
+            "title": "Xóa đồ thị “{{graph}}”?",
+            "irreversible": "Toàn bộ dữ liệu, cấu trúc, tài liệu và câu truy vấn đã lưu của đồ thị này sẽ mất. Xóa rồi không lấy lại được.",
+            "success": "Đã xóa đồ thị"
+        },
+        "clear_confirm": {
+            "title": "Xóa hết dữ liệu của đồ thị?",
+            "graphspace": "Không gian: {{graphspace}}",
+            "graph": "Đồ thị: {{graph}}",
+            "scope": "Sẽ xóa cả cấu trúc lẫn dữ liệu. Hãy sao lưu trước nếu còn cần.",
+            "irreversible": "Xóa rồi không lấy lại được.",
+            "input_label": "Gõ “{{graph}}” để xác nhận",
+            "input_placeholder": "Tên đồ thị",
+            "confirm": "Xóa hết dữ liệu",
+            "cancel": "Hủy",
+            "request_failed": "Xóa bị lỗi"
+        },
+        "col": {
+            "name": "Tên đồ thị",
+            "creator": "Người tạo",
+            "create_time": "Tạo lúc",
+            "operation": "Thao tác",
+            "elements": "Số đỉnh, cạnh"
+        },
+        "menu": {
+            "meta_config": "Khai báo cấu trúc",
+            "clear_graph": "Xóa hết dữ liệu và cấu trúc",
+            "set_default": "Đặt làm đồ thị mặc định",
+            "view_schema": "Xem cấu trúc dạng câu lệnh",
+            "load_kieu_sample": "Truyện Kiều",
+            "load_phan_mem_sample": "Người và phần mềm",
+            "load_phim_sample": "Phim ảnh",
+            "clone": "Chép cấu trúc sang đồ thị mới",
+            "more": "Khác",
+            "delete": "Xóa đồ thị",
+            "schema": "Cấu trúc",
+            "rename": "Đổi tên",
+            "load_sample": "Nạp dữ liệu mẫu"
+        },
+        "sample": {
+            "kieu_title": "Nạp dữ liệu mẫu Truyện Kiều?",
+            "kieu_description": "Đồ thị: {{graph}}. Thêm các nhân vật, nơi chốn và quan hệ trong Truyện Kiều. Việc này chỉ thêm những gì còn thiếu, không xóa và không sửa dữ liệu đang có, nên chạy lại cũng không sao. Nên dùng một đồ thị trống.",
+            "phan_mem_title": "Nạp dữ liệu mẫu Người và phần mềm?",
+            "phan_mem_description": "Đồ thị: {{graph}}. Thêm những người lập trình, phần mềm họ viết và quan hệ quen biết. Việc này chỉ thêm những gì còn thiếu, không xóa và không sửa dữ liệu đang có, nên chạy lại cũng không sao.",
+            "phim_title": "Nạp dữ liệu mẫu Phim ảnh?",
+            "phim_description": "Đồ thị: {{graph}}. Thêm người xem, phim và lượt thích, dùng để thử các thuật toán gợi ý. Việc này chỉ thêm những gì còn thiếu, không xóa và không sửa dữ liệu đang có, nên chạy lại cũng không sao.",
+            "confirm": "Nạp dữ liệu mẫu",
+            "loading": "Đang nạp dữ liệu mẫu...",
+            "success": "Đã nạp xong: {{vertices}} đỉnh và {{edges}} cạnh",
+            "failed": "Không nạp được dữ liệu mẫu. Dữ liệu đang có vẫn còn nguyên; hãy xem lỗi rồi thử lại."
+        },
+        "schema_view": {
+            "export": "Xuất cấu trúc ra script Groovy",
+            "load_failed": "Không tải được cấu trúc. Hãy kiểm tra kết nối tới máy chủ rồi thử lại.",
+            "retry": "Tải lại cấu trúc",
+            "export_failed": "Không xuất được cấu trúc. Hãy thử lại sau."
+        },
+        "form": {
+            "title_create": "Tạo đồ thị",
+            "title_edit": "Sửa đồ thị",
+            "name": "Tên kỹ thuật",
+            "name_placeholder": "Ví dụ: phim_anh",
+            "name_help": "Máy tự điền. Tên này nằm trong địa chỉ web và câu lệnh, sau này không đổi được. Chỉ gồm chữ thường không dấu, số và gạch dưới.",
+            "nickname": "Tên đồ thị",
+            "nickname_placeholder": "Ví dụ: Khách hàng 2026",
+            "nickname_help": "Tên mọi người nhìn thấy, viết tiếng Việt có dấu được, tối đa 48 ký tự. Đổi lúc nào cũng được.",
+            "schema": "Mẫu cấu trúc",
+            "sample_kieu": "Truyện Kiều",
+            "sample_phim": "Phim ảnh",
+            "sample_phan_mem": "Người và phần mềm",
+            "sample_none": "Không dùng dữ liệu mẫu",
+            "schema_placeholder": "Chọn một mẫu có sẵn (không bắt buộc)",
+            "schema_load_failed": "Không tải được các mẫu cấu trúc.",
+            "schema_retry": "Tải lại mẫu cấu trúc",
+            "schema_optional_hint": "Không bắt buộc. Bỏ trống thì đồ thị bắt đầu trống.",
+            "sample": "Nạp sẵn dữ liệu mẫu?",
+            "sample_hint": "Nên chọn nếu bạn mới dùng thử. Bỏ qua nếu bạn sẽ nhập file của mình.",
+            "sample_apply_failed": "Đã tạo đồ thị nhưng chưa nạp được dữ liệu mẫu. Hãy nạp lại từ menu của đồ thị.",
+            "schema_create": "Tạo mẫu cấu trúc",
+            "schema_create_failed": "Không tạo được mẫu cấu trúc có sẵn. Hãy kiểm tra danh sách mẫu rồi thử lại.",
+            "schema_apply_failed": "Đã tạo đồ thị nhưng chưa áp dụng được cấu trúc. Hãy thử lại ở trang khai báo cấu trúc.",
+            "schema_verify_failed": "Không kiểm tra được mẫu cấu trúc đang có. Hãy thử lại sau.",
+            "schema_conflict": "Mẫu {{name}} đang có khác với mẫu có sẵn. Hãy đổi tên hoặc dùng mẫu khác.",
+            "create_success": "Đã tạo đồ thị",
+            "update_success": "Đã cập nhật đồ thị",
+            "name_fixed": "Tên này nằm trong địa chỉ web và câu lệnh, không đổi được."
+        },
+        "clone": {
+            "unavailable": "Máy chủ này chưa hỗ trợ nhân bản.",
+            "title": "Chép cấu trúc sang đồ thị mới",
+            "success": "Đã tạo đồ thị mới với cùng cấu trúc",
+            "schema_only": "Chép toàn bộ cấu trúc sang một đồ thị mới trong cùng không gian. Đỉnh và cạnh không được chép theo.",
+            "failed": "Chép bị lỗi. Đồ thị mới có thể đã được tạo, hãy kiểm tra trước khi thử lại.",
+            "name": "Tên đồ thị mới",
+            "name_duplicate": "Tên này đã có trong không gian đích, hãy chọn tên khác",
+            "nickname_label": "Tên hiển thị của đồ thị mới",
+            "nickname": "{{nickname}} (bản sao)"
+        },
+        "detail": {
+            "title": "Chi tiết",
+            "last_update": "Cập nhật lần cuối: ",
+            "statistics_unavailable": "Chưa có số liệu thống kê. Hãy thử lại sau.",
+            "unavailable": "Không tải được chi tiết đồ thị. Hãy kiểm tra máy chủ rồi thử lại.",
+            "journey": "Điều hướng trong đồ thị",
+            "overview": "Tổng quan",
+            "schema": "Cấu trúc",
+            "query": "Truy vấn đồ thị này",
+            "data_status": "Tình trạng dữ liệu",
+            "available": "Đầy đủ",
+            "partial": "Một phần",
+            "loading": "Đang tải số liệu",
+            "retry_page": "Tải lại chi tiết",
+            "back_to_graphs": "Về danh sách đồ thị",
+            "retry_statistics": "Tải lại số liệu",
+            "vertex_total": "Tổng số đỉnh",
+            "edge_total": "Tổng số cạnh",
+            "vertex_type": "Loại đỉnh",
+            "edge_type": "Loại cạnh",
+            "count": "Số lượng",
+            "empty_title": "Đồ thị này còn trống",
+            "empty_description": "Bấm \"Thêm dữ liệu\" rồi chọn cách phù hợp: một bảng Excel, cả bộ file, cơ sở dữ liệu có sẵn hoặc văn bản. Máy tự tạo cấu trúc cho bạn.",
+            "create_schema": "Khai báo cấu trúc",
+            "prepare_data": "Nhập dữ liệu",
+            "not_collected": "Chưa đếm",
+            "collect_statistics": "Đếm số đỉnh và cạnh"
+        },
+        "card": {
+            "more_actions": "Thao tác khác với {{graph}}",
+            "storage": "Lưu trữ",
+            "schema_types": "{{vertices}} loại đỉnh · {{edges}} loại cạnh",
+            "element_counts": "{{vertices}} đỉnh, {{edges}} cạnh",
+            "overview": "Tổng quan",
+            "schema_summary_hint": "Có nhiều loại; mở cấu trúc để xem đủ quan hệ",
+            "schema_summary_vertices": "Loại đỉnh",
+            "schema_summary_edges": "Loại cạnh",
+            "schema_info": "Cấu trúc",
+            "view_schema": "Xem cấu trúc của {{graph}}",
+            "empty_schema": "Chưa có cấu trúc",
+            "empty_schema_help": "Hãy nhập từ file, nạp dữ liệu mẫu, hoặc tự khai báo cấu trúc",
+            "open_schema": "Khai báo cấu trúc",
+            "query_graph": "Truy vấn",
+            "schema_loading": "Đang tải cấu trúc",
+            "schema_unavailable": "Chưa xem trước được cấu trúc",
+            "collect_counts": "Đếm số đỉnh và cạnh",
+            "created": "Tạo ngày {{date}}",
+            "explore": "Xem dữ liệu",
+            "counts_exact": "Đã đếm đủ. Bấm để đếm lại.",
+            "counts_limited": "Chỉ đếm tới {{limit}} rồi dừng, nên số thật có thể lớn hơn.",
+            "counts_estimated": "Đồ thị lớn nên đây là số ước lượng. Bấm để đếm thật."
+        },
+        "empty": {
+            "description": "Không gian này chưa có đồ thị nào. Hãy tạo đồ thị đầu tiên để khai báo cấu trúc, nhập và truy vấn dữ liệu",
+            "read_only_description": "Không gian này không có đồ thị nào mà tài khoản của bạn được xem",
+            "create": "Tạo đồ thị đầu tiên",
+            "demo_prerequisite": "Bạn cũng có thể chọn nạp dữ liệu mẫu ngay khi tạo đồ thị.",
+            "filtered_description": "Không có đồ thị nào khớp với ngày hoặc tên đang lọc",
+            "clear_filters": "Bỏ bộ lọc"
+        },
+        "created_on": "Lọc theo ngày tạo",
+        "set_default_note": "Ai chưa chọn đồ thị nào thì sẽ thấy sẵn đồ thị mặc định."
+    },
+    "account": {
+        "create": "Tạo tài khoản"
+    },
+    "my": {
+        "session": {
+            "title": "Tự đăng xuất khi không dùng",
+            "description": "Để không quá lâu thì phiên sẽ hết; đăng nhập lại thì về mức mặc định",
+            "unit": "Đơn vị",
+            "unitHours": "Giờ",
+            "unitDays": "Ngày",
+            "rangeDays": "Cho phép: {{min}}–{{max}} ngày",
+            "saved": "Đã đổi thời gian tự đăng xuất",
+            "unavailable": "Không tải được thời gian tự đăng xuất.",
+            "range": "Cho phép: {{min}}–{{max}} giờ",
+            "deploymentOnly": "Thời gian này do máy chủ đặt",
+            "help": "Giải thích về tự đăng xuất",
+            "deploymentValue": "Mức máy chủ đặt",
+            "timeout": "Thời gian không dùng",
+            "unitMinutes": "Phút",
+            "rangeMinutes": "Cho phép: {{min}}–{{max}} phút"
+        },
+        "empty_value": "Chưa có thông tin",
+        "level": {
+            "ADMIN": "Quản trị viên",
+            "SPACEADMIN": "Quản trị không gian",
+            "USER": "Người dùng"
+        },
+        "title": "Hồ sơ của tôi",
+        "edit_profile_title": "Sửa hồ sơ",
+        "load": {
+            "unavailable": "Không tải được hồ sơ.",
+            "retry": "Tải lại hồ sơ"
+        },
+        "col": {
+            "id": "Mã tài khoản",
+            "name": "Tên tài khoản",
+            "remark": "Ghi chú",
+            "create_time": "Tạo lúc"
+        },
+        "edit": {
+            "title": "Đổi mật khẩu",
+            "old_password": "Mật khẩu cũ",
+            "new_password": "Mật khẩu mới",
+            "confirm_password": "Nhập lại mật khẩu",
+            "old_password_placeholder": "Nhập mật khẩu cũ",
+            "new_password_placeholder": "Nhập mật khẩu mới",
+            "confirm_password_placeholder": "Nhập lại mật khẩu mới",
+            "password_mismatch": "Hai mật khẩu không giống nhau",
+            "password_changed_relogin": "Đã đổi mật khẩu. Hãy đăng nhập lại.",
+            "account_name_rule": "Từ 1 đến 48 ký tự, dùng được tiếng Việt có dấu"
+        }
+    },
+    "data_preparation": {
+        "journey": "Các trang nhập dữ liệu",
+        "schema": "Mẫu cấu trúc",
+        "datasource": "Nguồn dữ liệu",
+        "import": "Các việc nhập",
+        "choose_graphspace": "Hãy chọn không gian trước"
+    },
+    "task": {
+        "search_placeholder": "Tìm theo tên việc nhập",
+        "action": {
+            "delete": "Xóa"
+        },
+        "status": {
+            "pending": "Đang chờ",
+            "running": "Đang chạy",
+            "success": "Hoàn thành",
+            "failed": "Lỗi",
+            "cancelling": "Đang hủy",
+            "cancelled": "Đã hủy",
+            "unknown": "Không rõ"
+        }
+    },
+    "schema": {
+        "view_mode": "Cách xem cấu trúc",
+        "list_failed": "Không tải được cấu trúc. Hãy kiểm tra kết nối tới máy chủ rồi thử lại.",
+        "retry": "Tải lại cấu trúc",
+        "delete_failed": "Xóa bị lỗi. Hãy kiểm tra kết nối tới máy chủ rồi thử lại.",
+        "delete_pending": "Vẫn còn: {{names}}. Tác vụ xóa có thể đang chạy hoặc đã bị lỗi. Hãy xem trang Tác vụ nền trước khi xóa lại.",
+        "delete_check_status": "Kiểm tra lại",
+        "delete_retry": "Xóa lại",
+        "title": "Cấu trúc đồ thị",
+        "identity": {
+            "graph_unavailable": "Không tải được đồ thị này.",
+            "graphspace_unavailable": "Không tải được không gian này.",
+            "retry": "Tải lại",
+            "back_to_graph": "Về danh sách đồ thị"
+        },
+        "name_placeholder": "Dùng được tiếng Việt có dấu, số và khoảng trắng",
+        "delete_irreversible": "Xóa rồi không lấy lại được. Hãy cân nhắc kỹ.",
+        "delete_task_hint": "Dữ liệu thuộc loại này cũng bị xóa theo. Nếu có nhiều dữ liệu thì việc xóa mất một lúc, xem tiến độ ở trang Tác vụ nền.",
+        "col": {
+            "label_index": "Chỉ mục theo loại",
+            "properties": "Thuộc tính",
+            "property_indexes": "Chỉ mục thuộc tính"
+        },
+        "validation": {
+            "duplicate_index": "Tên chỉ mục bị trùng",
+            "duplicate_property": "Thuộc tính bị trùng"
+        },
+        "common": {
+            "add_success": "Đã thêm",
+            "batch_delete": "Xóa mục đã chọn",
+            "delete_warning": "Xóa rồi không lấy lại được. Hãy cân nhắc kỹ."
+        },
+        "options": {
+            "size_tiny": "Rất nhỏ",
+            "size_small": "Nhỏ",
+            "size_normal": "Vừa",
+            "size_big": "Lớn",
+            "size_huge": "Rất lớn",
+            "line_thick": "Dày",
+            "line_fine": "Mảnh",
+            "id_primary": "Theo khóa chính",
+            "id_auto": "Tự sinh",
+            "id_string": "Tự đặt, dạng chữ",
+            "id_number": "Tự đặt, dạng số",
+            "id_uuid": "Tự đặt, dạng UUID",
+            "required": "Bắt buộc",
+            "nullable": "Được bỏ trống",
+            "index_secondary": "Tìm bằng nhau",
+            "index_range": "Tìm theo khoảng",
+            "index_search": "Tìm theo từ",
+            "index_unique": "Không cho trùng",
+            "type_string": "Chữ (string)",
+            "type_boolean": "Đúng / sai (boolean)",
+            "type_byte": "Số nguyên rất nhỏ (byte)",
+            "type_int": "Số nguyên (int)",
+            "type_long": "Số nguyên lớn (long)",
+            "type_float": "Số có phần lẻ (float)",
+            "type_double": "Số có phần lẻ, chính xác hơn (double)",
+            "type_date": "Ngày giờ (date)",
+            "type_uuid": "Mã UUID (uuid)",
+            "type_blob": "Dữ liệu nhị phân (blob)",
+            "many_single": "Một giá trị (single)",
+            "many_list": "Nhiều giá trị, giữ thứ tự (list)",
+            "many_set": "Nhiều giá trị, không trùng (set)"
+        },
+        "tab": {
+            "property": "Thuộc tính",
+            "vertex": "Loại đỉnh",
+            "edge": "Loại cạnh",
+            "vertex_index": "Chỉ mục của đỉnh",
+            "edge_index": "Chỉ mục của cạnh"
+        },
+        "property": {
+            "create": "Tạo thuộc tính",
+            "delete_confirm": "Xóa thuộc tính này?",
+            "in_use": "Thuộc tính {{names}} đang được một loại đỉnh hoặc loại cạnh dùng nên chưa xóa được. Hãy xóa loại đó trước.",
+            "col": {
+                "name": "Tên thuộc tính",
+                "type": "Kiểu dữ liệu",
+                "cardinality": "Số giá trị",
+                "operation": "Thao tác"
+            },
+            "form": {
+                "name": "Tên thuộc tính",
+                "type": "Kiểu dữ liệu",
+                "cardinality": "Số giá trị",
+                "name_placeholder": "ví dụ: ngày sinh",
+                "name_help": "Tên dùng khi đọc, ghi đỉnh và cạnh, ví dụ: tên, tuổi. Không đổi được sau khi tạo",
+                "type_help": "TEXT cho chữ, INT hoặc LONG cho số nguyên, DATE cho ngày giờ. Phải khớp với dữ liệu sẽ nhập",
+                "cardinality_help": "SINGLE giữ một giá trị, LIST giữ nhiều giá trị theo thứ tự và cho trùng, SET giữ nhiều giá trị không trùng"
+            }
+        },
+        "vertex": {
+            "create": "Tạo loại đỉnh",
+            "edit": "Sửa loại đỉnh",
+            "detail_failed": "Không tải được chi tiết loại đỉnh. Hãy tải lại trước khi sửa.",
+            "id": "ID đỉnh",
+            "in_use": "Loại đỉnh {{names}} đang được một loại cạnh nối tới nên chưa xóa được. Hãy xóa loại cạnh đó trước.",
+            "select_properties_first": "Hãy chọn thuộc tính trước",
+            "style": "Kiểu hiển thị: ",
+            "display_fields": "Tên hiện trên hình",
+            "delete_confirm": "Xóa loại đỉnh này?",
+            "col": {
+                "name": "Tên loại đỉnh",
+                "id_strategy": "Cách đặt ID",
+                "primary_keys": "Khóa chính"
+            },
+            "help": {
+                "id_strategy": "Không rõ thì cứ để “Theo khóa chính”.",
+                "properties": "Những gì cần ghi về mỗi đỉnh, ví dụ tên, tuổi. “Bắt buộc” là không được để trống.",
+                "primary_keys": "Để phân biệt các đỉnh, ví dụ mã nhân viên: hai đỉnh cùng loại không được trùng. Chỉ chọn được thuộc tính bắt buộc.",
+                "display_fields": "Thuộc tính dùng làm tên gọi trên hình vẽ và khi tìm kiếm.",
+                "label_index": "Để liệt kê nhanh mọi đỉnh của loại này (nên bật)"
+            }
+        },
+        "edge": {
+            "create": "Tạo loại cạnh",
+            "edit": "Sửa loại cạnh",
+            "detail_failed": "Không tải được chi tiết loại cạnh. Hãy tải lại trước khi sửa.",
+            "display_fields": "Chữ trên cạnh",
+            "link_multi_times": "Cho nối nhiều lần",
+            "parent": "Loại cha: ",
+            "select_parent": "Chọn loại cha",
+            "style": "Kiểu hiển thị: ",
+            "delete_confirm": "Xóa loại cạnh này?",
+            "parent_hint": "Loại cha: {{name}}",
+            "col": {
+                "name": "Tên loại cạnh",
+                "type": "Kiểu",
+                "source": "Đi từ loại đỉnh",
+                "target": "Tới loại đỉnh",
+                "sort_keys": "Khóa phân biệt"
+            },
+            "type": {
+                "normal": "Thường",
+                "parent": "Loại cha",
+                "sub": "Loại con"
+            },
+            "form": {
+                "title_create": "Tạo loại cạnh",
+                "arrow_style": "Kiểu mũi tên",
+                "with_arrow": "Có mũi tên",
+                "without_arrow": "Không mũi tên"
+            },
+            "help": {
+                "type": "Hầu hết trường hợp chọn “Thường”. “Loại cha” để gom nhiều loại con, ví dụ “họ hàng” gom “là bố của” và “là vợ của”.",
+                "properties": "Những gì cần ghi về mỗi quan hệ, ví dụ làm từ năm nào. Bỏ trống cũng được.",
+                "link_multi_times": "Cho hai đỉnh nối với nhau nhiều lần bằng loại này, ví dụ An chuyển tiền cho Bình mỗi tháng",
+                "sort_keys": "Để phân biệt các lần nối, ví dụ ngày chuyển tiền. Chỉ chọn được thuộc tính bắt buộc.",
+                "display_fields": "Chữ hiện trên cạnh trong hình vẽ.",
+                "label_index": "Để liệt kê nhanh mọi cạnh của loại này (nên bật)"
+            }
+        },
+        "index": {
+            "col": {
+                "name": "Tên chỉ mục",
+                "type": "Loại chỉ mục",
+                "fields": "Thuộc tính"
+            },
+            "about": "Chỉ mục giúp tìm theo một thuộc tính cho nhanh. Muốn thêm hoặc bỏ chỉ mục thì mở phần tạo hoặc sửa của loại đó.",
+            "none": "Chưa có chỉ mục nào"
+        },
+        "image_view": {
+            "load_failed": "Không tải được sơ đồ cấu trúc. Hãy tải lại trước khi sửa.",
+            "create_from_template": "Tạo cấu trúc từ mẫu",
+            "read_only_empty": "Đồ thị này chưa có cấu trúc. Cần tài khoản có quyền ghi để khai báo.",
+            "template_description": "Chọn một mẫu có sẵn hoặc mẫu đã lưu trong không gian này rồi áp dụng cho đồ thị",
+            "manual_title": "Hoặc tự khai báo",
+            "builtin_templates": "Mẫu có sẵn",
+            "saved_templates": "Mẫu đã lưu",
+            "template_select": "Chọn mẫu cấu trúc",
+            "template_placeholder": "Chọn mẫu",
+            "template_picker_help": "Áp dụng mẫu không làm thay đổi gì ở trang Mẫu cấu trúc",
+            "no_saved_templates": "Không gian này chưa lưu mẫu nào. Bạn vẫn dùng được các mẫu có sẵn",
+            "apply_template": "Áp dụng mẫu",
+            "template_apply_success": "Đã áp dụng mẫu",
+            "template_apply_failed": "Không áp dụng được mẫu, cấu trúc của đồ thị vẫn như cũ",
+            "template_load_failed": "Không tải được các mẫu cấu trúc. Hãy thử lại",
+            "retry_templates": "Tải lại mẫu",
+            "step_property": "Khai báo thuộc tính",
+            "step_vertex": "Tạo loại đỉnh",
+            "step_edge": "Nối bằng loại cạnh",
+            "edge_prerequisite": "Cần có ít nhất một loại đỉnh trước khi tạo loại cạnh.",
+            "start_description": "Đồ thị này chưa có cấu trúc. Hãy bắt đầu bằng một thuộc tính",
+            "start_with_property": "Tạo thuộc tính đầu tiên",
+            "view_properties": "Xem thuộc tính",
+            "hover": {
+                "vertex": "Loại đỉnh",
+                "edge": "Loại cạnh",
+                "properties": "Thuộc tính",
+                "primary_keys": "Khóa chính",
+                "sort_keys": "Khóa phân biệt",
+                "source": "Đi từ",
+                "target": "Tới",
+                "none": "Không có",
+                "edit_hint": "Bấm đúp để sửa"
+            }
+        },
+        "as_picture": "Dạng hình",
+        "as_table": "Dạng bảng",
+        "about": "Cấu trúc cho biết đồ thị chứa được những gì. Khai báo theo thứ tự: thuộc tính (tên, tuổi), rồi loại đỉnh (người, công ty), rồi loại cạnh (người làm ở công ty).",
+        "title_of": "Cấu trúc của {{graph}}",
+        "help": {
+            "property_indexes": "Để tìm nhanh theo một thuộc tính, ví dụ tìm người theo tuổi. Thêm sau cũng được.",
+            "pick_property": "Chọn thuộc tính",
+            "no_property": "Chưa có thuộc tính nào. Hãy tạo thuộc tính trước rồi quay lại đây."
+        }
+    },
+    "schema_template": {
+        "title": "Mẫu cấu trúc của {{name}}",
+        "create": "Tạo mẫu cấu trúc",
+        "search_placeholder": "Tìm theo tên mẫu",
+        "empty": "Chưa có mẫu nào",
+        "no_matches": "Không có mẫu nào khớp",
+        "clear_search": "Bỏ tìm kiếm",
+        "load_failed": "Không tải được các mẫu cấu trúc. Hãy thử lại.",
+        "retry": "Tải lại mẫu",
+        "graphspace_failed": "Không tải được thông tin không gian.",
+        "retry_graphspace": "Tải lại không gian",
+        "read_only": {
+            "page_title": "Mẫu cấu trúc của {{name}}",
+            "title": "Chỉ xem mẫu",
+            "description": "Bạn xem được các mẫu ở đây nhưng tài khoản này không được tạo, sửa hay xóa mẫu",
+            "apply_to_graph": "Áp dụng mẫu cho {{graph}}",
+            "choose_graph": "Chọn đồ thị để áp dụng mẫu",
+            "builtin": "Có sẵn"
+        },
+        "delete_confirm": "Xóa mẫu {{name}}?",
+        "delete_success": "Đã xóa",
+        "delete_failed": "Xóa bị lỗi",
+        "create_duplicate": "Đã có mẫu tên {{name}}. Hãy chọn tên khác.",
+        "create_failed": "Không tạo được mẫu. Hãy xem lại nội dung rồi thử lại.",
+        "update_failed": "Không cập nhật được mẫu. Hãy xem lại nội dung rồi thử lại.",
+        "create_success": "Đã tạo",
+        "update_success": "Đã cập nhật",
+        "builtin": {
+            "quan_he": "Quan hệ giữa người với người",
+            "hang_hoa": "Hàng hóa và sản phẩm mua kèm"
+        },
+        "builtin_description": {
+            "quan_he": "Người quen người. Mỗi người tìm bằng tên.",
+            "hang_hoa": "Sản phẩm hay được mua cùng nhau. Mỗi sản phẩm tìm bằng hai thuộc tính, có chỉ mục để tìm theo khoảng giá trị."
+        },
+        "builtin_section": {
+            "title": "Mẫu có sẵn",
+            "description": "Các mẫu đi kèm chương trình. Bấm \"Dùng mẫu này\" để xem, sửa rồi lưu thành mẫu của bạn.",
+            "unsaved": "Chưa lưu",
+            "use": "Dùng mẫu này",
+            "use_named": "Dùng mẫu {{name}}",
+            "remove": "Ẩn mẫu này",
+            "restore": "Hiện lại các mẫu có sẵn",
+            "remove_named": "Ẩn mẫu {{name}}"
+        },
+        "user_section": {
+            "title": "Mẫu đã lưu",
+            "description": "Mẫu giúp tạo nhiều đồ thị có cùng cấu trúc mà không phải khai báo lại. Chọn mẫu khi tạo đồ thị, hoặc ở trang Cấu trúc của một đồ thị trống. Bấm vào một dòng để xem nội dung."
+        },
+        "row": {
+            "expand": "Nội dung cấu trúc của {{name}}"
+        },
+        "action": {
+            "edit": "Sửa",
+            "edit_named": "Sửa mẫu {{name}}",
+            "create": "Tạo mẫu cấu trúc",
+            "delete": "Xóa",
+            "delete_named": "Xóa mẫu {{name}}"
+        },
+        "column": {
+            "name": "Tên mẫu",
+            "created_at": "Tạo lúc",
+            "updated_at": "Cập nhật lúc",
+            "creator": "Người tạo",
+            "operation": "Thao tác"
+        },
+        "form": {
+            "name": "Tên mẫu",
+            "name_placeholder": "Ví dụ: Quan hệ phim",
+            "name_help": "Tên để tìm lại mẫu. Máy tự viết lại không dấu, ví dụ quan_he_phim.",
+            "schema": "Nội dung cấu trúc",
+            "schema_placeholder": "Ví dụ: schema.propertyKey(\"tên\").asText().ifNotExist().create()",
+            "schema_help": "Bấm Lưu luôn nếu bạn lấy từ đồ thị đang có. Muốn tự viết thì theo thứ tự: thuộc tính, loại đỉnh, loại cạnh, chỉ mục.",
+            "starting_point": "Bắt đầu từ",
+            "starting_point_placeholder": "Một đồ thị đang có hoặc một mẫu có sẵn",
+            "starting_point_help": "Chọn xong thì tên và nội dung bên dưới được điền sẵn. Đồ thị đó không bị thay đổi gì.",
+            "graph_empty": "Đồ thị này chưa có cấu trúc",
+            "from_graph": "Lấy từ đồ thị đang có"
+        },
+        "delete_note": "Những đồ thị đã tạo từ mẫu này không bị ảnh hưởng."
+    },
+    "not_found": {
+        "subtitle": "Không tìm thấy trang",
+        "home": "Về trang chủ"
+    },
+    "login": {
+        "submit": "Đăng nhập",
+        "username": "Tên đăng nhập",
+        "password": "Mật khẩu",
+        "username_required": "Hãy nhập tên đăng nhập.",
+        "password_required": "Hãy nhập mật khẩu.",
+        "title": "Đăng nhập",
+        "brand_label": "Giới thiệu Graph Platform",
+        "subtitle": "Nhìn thấy người, vật và mọi mối liên hệ giữa chúng trên cùng một bức tranh",
+        "form_hint": "Dùng tài khoản do quản trị viên cấp",
+        "connection": {
+            "unverified_title": "Chưa kết nối được với máy chủ",
+            "unverified_description": "Chưa kiểm tra được máy chủ. Bạn vẫn có thể thử đăng nhập",
+            "unavailable_title": "Không tải được cấu hình",
+            "unavailable_description": "Hãy kiểm tra máy chủ đã chạy chưa rồi thử lại",
+            "retry": "Kết nối lại",
+            "auto_retry": "Chương trình tự thử kết nối lại"
+        },
+        "forgot": "Quên mật khẩu? Hãy nhờ quản trị viên đặt lại."
+    }
+}

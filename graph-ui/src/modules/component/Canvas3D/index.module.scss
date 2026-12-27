@@ -1,0 +1,116 @@
+/* Nền trời đêm, hơi sáng ở giữa. Cảnh 3D vẽ trong suốt nên nhìn thấy nền này phía sau. */
+.night {
+    position: relative;
+    height: var(--analysis-result-height, calc(100vh - 40px));
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 42%, #17535a 0%, #0c3338 45%, #061a1e 100%);
+    color: #dcecec;
+}
+
+.stage {
+    position: absolute;
+    inset: 0;
+}
+
+.container {
+    position: relative;
+}
+
+.loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: var(--analysis-result-height, calc(100vh - 40px));
+}
+
+.kinds {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    max-height: 45%;
+    margin: 0;
+    padding: 8px 12px;
+    overflow-y: auto;
+    border: 1px solid rgb(255 255 255 / 12%);
+    border-radius: 10px;
+    background: rgb(4 24 28 / 60%);
+    font-size: 13px;
+    list-style: none;
+
+    li {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        line-height: 24px;
+    }
+
+    i {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+    }
+
+    b {
+        margin-left: auto;
+        padding-left: 12px;
+        color: #9dbcbe;
+        font-weight: 500;
+    }
+}
+
+.guide {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    max-width: calc(100% - 72px);
+    padding: 4px 12px;
+    border-radius: 12px;
+    background: rgb(4 24 28 / 55%);
+    color: #b9d2d3;
+    font-size: 12px;
+    pointer-events: none;
+}
+
+.night .full {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: rgb(4 24 28 / 55%);
+    color: #dcecec;
+
+    &:hover,
+    &:focus-visible {
+        background: rgb(255 255 255 / 18%) !important;
+        color: #fff !important;
+    }
+}
+
+/* Thư viện bọc ô thông tin trong một khung riêng của nó, bỏ đi cho khỏi thành hai khung lồng nhau. */
+.stage :global(.float-tooltip-kap) {
+    padding: 0;
+    background: none;
+    z-index: 6;
+}
+
+.tooltip {
+    max-width: 320px;
+    padding: 10px 14px;
+    border: 1px solid rgb(255 255 255 / 14%);
+    border-top: 3px solid var(--workbench-color-accent);
+    border-radius: 10px;
+    background: rgb(4 24 28 / 92%);
+    color: #eaf4f4;
+    font: 13px/1.5 var(--workbench-font, "Be Vietnam Pro", "Segoe UI", sans-serif);
+    text-align: left;
+    overflow-wrap: anywhere;
+
+    strong,
+    small {
+        display: block;
+    }
+
+    small,
+    span {
+        color: #9dbcbe;
+    }
+}

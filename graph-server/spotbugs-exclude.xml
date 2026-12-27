@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Những báo động giả của SpotBugs. Mỗi dòng phải nói vì sao bỏ qua được; không tìm ra lý do thì sửa mã, đừng thêm vào đây. -->
+<FindBugsFilter>
+  <!-- Record chỉ chuyển dữ liệu trong cùng chương trình. Hai chỗ nhiều luồng dùng chung, là schema và quyền, đã tự chép thành bản không sửa được. -->
+  <Match><Bug pattern="EI_EXPOSE_REP,EI_EXPOSE_REP2,MS_EXPOSE_REP"/></Match>
+  <!-- Chỉ nguy hiểm khi lớp con dùng finalize(), chương trình này không có finalize() nào. -->
+  <Match><Bug pattern="CT_CONSTRUCTOR_THROW"/></Match>
+  <!-- Số ngẫu nhiên ở đây để lấy mẫu và để giãn thời gian thử lại, không dùng cho bảo mật. Mật khẩu và token dùng SecureRandom. -->
+  <Match><Bug pattern="PREDICTABLE_RANDOM,DMI_RANDOM_USED_ONLY_ONCE"/></Match>
+  <!-- Trả JSON qua thư viện JSON, với kiểu application/json, nên trình duyệt không chạy như một trang. -->
+  <Match><Bug pattern="XSS_SERVLET"/></Match>
+  <!-- Câu SQL là của người có quyền khai báo nguồn dữ liệu, chạy bằng tài khoản họ nhập, ở chế độ chỉ đọc. -->
+  <Match><Class name="vn.graphplatform.ingest.connector.DatabaseReader"/><Bug pattern="SQL_INJECTION_JDBC,SQL_PREPARED_STATEMENT_GENERATED_FROM_NONCONSTANT_STRING"/></Match>
+  <!-- Đã đo từng mẫu với chuỗi dài 100.000 ký tự, đều dưới 30 mili giây. Mẫu mới ở lớp khác thì vẫn bị báo để đo lại. -->
+  <Match>
+    <Or>
+      <Class name="vn.graphplatform.ai.answer.application.GraphSearch"/>
+      <Class name="vn.graphplatform.ai.ask.application.EntityLinker"/>
+      <Class name="vn.graphplatform.ai.ask.domain.MisplacedPath"/>
+      <Class name="vn.graphplatform.algorithm.web.AlgorithmController"/>
+      <Class name="vn.graphplatform.cluster.model.ClusterMember"/>
+      <Class name="vn.graphplatform.operations.backup.application.BackupFiles"/>
+      <Class name="vn.graphplatform.query.cypher.eval.Functions"/>
+      <Class name="vn.graphplatform.ingest.load.RowWriter"/>
+    </Or>
+    <Bug pattern="REDOS"/>
+  </Match>
+  <!-- Chỉ chuyển hướng tới hai địa chỉ cố định của chính giao diện. -->
+  <Match><Class name="vn.graphplatform.auth.integration.CompanyLogin"/><Bug pattern="UNVALIDATED_REDIRECT"/></Match>
+  <!-- Mở rồi đóng ngay để biết cổng có ai nghe không, không gửi gì. -->
+  <Match><Class name="vn.graphplatform.cluster.raft.RaftCluster"/><Bug pattern="UNENCRYPTED_SOCKET"/></Match>
+  <!-- Chủ ý: bộ nhớ gần đầy thì dọn rác trước khi từ chối người dùng. -->
+  <Match><Class name="vn.graphplatform.operations.monitor.application.MemoryGuard"/><Bug pattern="DM_GC"/></Match>
+  <!-- Cypher có ba giá trị: đúng, sai và không biết. -->
+  <Match><Class name="vn.graphplatform.query.cypher.value.CypherValues"/><Bug pattern="NP_BOOLEAN_RETURN_NULL"/></Match>
+  <!-- Chỉ là một lần đổi giữa số thường và số đóng hộp khi dựng record, không nằm trong vòng lặp nóng. -->
+  <Match><Bug pattern="BX_UNBOXING_IMMEDIATELY_REBOXED"/></Match>
+  <!-- getFileName và getParent chỉ trả về null với đường dẫn gốc, còn ở đây luôn là file nằm trong thư mục dữ liệu. -->
+  <Match>
+    <Or>
+      <Class name="vn.graphplatform.cluster.raft.LogPosition"/>
+      <Class name="vn.graphplatform.ingest.connector.UploadStorage"/>
+      <Class name="vn.graphplatform.shared.security.Secrets"/>
+      <Class name="vn.graphplatform.store.engine.GraphStores"/>
+      <Class name="vn.graphplatform.store.engine.Replica"/>
+    </Or>
+    <Bug pattern="NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE"/>
+  </Match>
+  <!-- Spring Security chỉ gọi vào đây sau khi đăng nhập xong, lúc đó luôn có người dùng. -->
+  <Match><Class name="vn.graphplatform.auth.integration.CompanyLogin"/><Bug pattern="NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE"/></Match>
+  <!-- Đổi mã phiên là để chống đánh cắp phiên có từ trước; mã mới trình duyệt tự nhận qua cookie. -->
+  <Match><Class name="vn.graphplatform.auth.application.SessionService"/><Bug pattern="RV_RETURN_VALUE_IGNORED_NO_SIDE_EFFECT"/></Match>
+  <!-- Đây là lời gửi cho mô hình AI, không phải XML; thẻ đóng nằm trong văn bản đã bị đổi trước khi ghép. -->
+  <Match><Class name="vn.graphplatform.ai.extract.application.SchemaSuggester"/><Bug pattern="POTENTIAL_XML_INJECTION"/></Match>
+  <!-- Chủ ý so bằng tuyệt đối: hai nhóm lợi như nhau thì chọn nhóm số nhỏ, để lần nào chạy cũng ra một kết quả. -->
+  <Match><Class name="~vn\.graphplatform\.algorithm\.olap\.community\.(Louvain|GroupRefiner)"/><Bug pattern="FE_FLOATING_POINT_EQUALITY"/></Match>
+  <!-- Chỉ luồng đang chạy thuật toán mới giữ và trả bộ nhớ. -->
+  <Match><Class name="vn.graphplatform.algorithm.olap.engine.AlgorithmRun"/><Bug pattern="AT_NONATOMIC_OPERATIONS_ON_SHARED_VARIABLE"/></Match>
+  <!-- Luồng khác có ghi vào biến này, nhưng bên đọc đã chờ mọi luồng đó xong (parallel) nên chắc chắn thấy giá trị mới. -->
+  <Match><Class name="vn.graphplatform.store.session.StoreTransaction"/><Bug pattern="AT_STALE_THREAD_WRITE_OF_PRIMITIVE"/></Match>
+  <!-- Chạy một câu trên nhiều luồng: mỗi luồng có Budget, Memory và Bench riêng; các biến này của Segment chỉ luồng chính đụng tới. -->
+  <Match>
+    <Class name="~vn\.graphplatform\.(execution\.session\.(ExecutionBudget|ParallelExecutor\$Bench)|query\.cypher\.(value\.QueryMemory|run\.ParallelSegment))"/>
+    <Bug pattern="AT_NONATOMIC_64BIT_PRIMITIVE,AT_NONATOMIC_OPERATIONS_ON_SHARED_VARIABLE,AT_STALE_THREAD_WRITE_OF_PRIMITIVE"/>
+  </Match>
+  <!-- Hết giờ chờ hay được đánh thức thì vòng lặp cũng xem lại từ đầu như nhau. -->
+  <Match><Class name="vn.graphplatform.execution.session.ParallelExecutor"/><Bug pattern="RV_RETURN_VALUE_IGNORED_BAD_PRACTICE"/></Match>
+  <!-- Cộng không mất chữ số nào thì phải so bằng tuyệt đối. -->
+  <Match><Class name="vn.graphplatform.query.cypher.value.ExactSum"/><Bug pattern="FE_FLOATING_POINT_EQUALITY"/></Match>
+</FindBugsFilter>

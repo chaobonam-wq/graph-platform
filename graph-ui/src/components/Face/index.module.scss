@@ -1,0 +1,20 @@
+.face {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 2px solid var(--kind, #8aa0a3);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--kind, #8aa0a3) 14%, #fff);
+    color: var(--workbench-color-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.large {
+    width: 56px;
+    height: 56px;
+    border-width: 3px;
+    font-size: 19px;
+}

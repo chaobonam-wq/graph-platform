@@ -1,0 +1,70 @@
+.bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 16px;
+
+    > :last-child {
+        margin-left: auto;
+    }
+}
+
+.address {
+    row-gap: 12px;
+    margin-bottom: 16px;
+
+    :global(.ant-form-item) {
+        max-width: 100%;
+    }
+
+    :global(.ant-form-item-control) {
+        min-width: 0;
+        width: 240px;
+    }
+}
+
+/* Chữ nhạt đứng trước nút Cấp quyền. */
+.muted {
+    color: var(--workbench-color-text-secondary);
+}
+
+.note {
+    margin: 0 0 16px;
+    color: var(--workbench-color-text-secondary);
+}
+
+.grant {
+    margin-bottom: 12px;
+    padding: 12px;
+    border: 1px solid var(--workbench-color-border);
+    border-radius: var(--workbench-radius);
+    background: var(--workbench-color-surface-muted);
+
+    > div {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        align-items: center;
+    }
+
+    > div + div {
+        margin-top: 10px;
+    }
+}
+
+.labels {
+    flex: 1 1 240px;
+}
+
+/** Dòng quyền có liệt kê từng loại thì dài, cho xuống dòng thay vì tràn khỏi ô. */
+.grantTag {
+    height: auto;
+    white-space: normal;
+}
+
+.hint {
+    display: block;
+    margin-top: 4px;
+    color: var(--workbench-color-text-secondary);
+}

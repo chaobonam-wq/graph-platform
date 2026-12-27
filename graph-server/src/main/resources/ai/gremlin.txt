@@ -1,0 +1,15 @@
+# Gremlin ở đây
+
+Apache TinkerPop 3.8, đọc theo văn phạm gremlin-lang: chỉ có các bước của Gremlin, không có mã Groovy, không có biến, không có hàm tự viết.
+
+- Câu bắt đầu bằng g.V() hoặc g.E(). Bước bên trong bắt đầu bằng __., ví dụ where(__.out('quen')).
+- Lọc ngay sau g.V() để dùng được chỉ mục: g.V().has('người', 'tuổi', P.gt(30)).
+- Lọc theo thuộc tính luôn dùng has(). Không dùng property(), vì đó là bước ghi.
+- So sánh: P.eq, P.neq, P.gt, P.gte, P.lt, P.lte, P.within, P.between, TextP.containing, TextP.startingWith.
+- Thuộc tính có chỉ mục tìm theo từ thì bắt đầu bằng g.call('search', ['label': 'người', 'key': 'tên', 'text': 'các từ cần tìm']), không phân biệt hoa thường và dấu.
+- Muốn vẽ được thành hình thì kết thúc bằng path(), ví dụ g.V().hasLabel('người').outE('quen').inV().path().limit(50).
+- Muốn ra bảng thì dùng project('tên', 'số bạn').by('tên').by(__.out('quen').count()).
+- Mỗi đỉnh chỉ có đúng một loại. ID lấy bằng id(), loại lấy bằng label().
+- Không có: io(), subgraph(), pageRank(), shortestPath(), connectedComponent(), program().
+
+Ví dụ: g.V().has('người', 'tuổi', P.gt(30)).order().by('tuổi', Order.desc).limit(20)

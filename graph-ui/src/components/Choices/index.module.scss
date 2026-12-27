@@ -1,0 +1,65 @@
+.choices {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.choice {
+    display: grid;
+    align-content: start;
+    gap: 4px;
+    padding: 20px;
+    border: 1px solid var(--workbench-color-border);
+    border-radius: 14px;
+    background: #fff;
+    color: var(--workbench-color-text-secondary);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+
+    strong {
+        color: var(--workbench-color-text);
+        font-size: 16px;
+    }
+
+    .icon {
+        display: inline-grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        margin-bottom: 8px;
+        border-radius: 12px;
+        background: var(--workbench-color-brand-soft);
+        color: var(--workbench-color-brand);
+        font-size: 22px;
+    }
+
+    // Mỗi việc một màu để mắt tìm lại được nhanh ở lần sau.
+    &:nth-child(2) .icon {
+        background: #fdf1cf;
+        color: #8a6100;
+    }
+
+    &:nth-child(3) .icon {
+        background: #fde9df;
+        color: #b1481a;
+    }
+
+    &:nth-child(4) .icon {
+        background: var(--workbench-color-brand-soft);
+        color: #5a48b8;
+    }
+
+    &:not(:disabled):hover,
+    &:focus-visible {
+        border-color: var(--workbench-color-brand);
+        box-shadow: 0 6px 20px rgba(6, 50, 54, 0.12);
+        color: var(--workbench-color-text-secondary);
+    }
+
+    &:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+    }
+}

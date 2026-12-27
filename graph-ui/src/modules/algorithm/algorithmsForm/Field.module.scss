@@ -1,0 +1,9 @@
+.wide { width: 100%; }
+.code { font-family: Consolas, Menlo, monospace; font-size: 12px; }
+.more { margin-bottom: 8px; :global(.ant-collapse-header) { padding-inline: 0 !important; } :global(.ant-collapse-content-box) { padding-inline: 0 !important; } }
+
+.box { min-width: 0; margin: 0 0 12px; padding: 8px 10px 0; border: 1px solid var(--workbench-color-border); border-radius: 6px;
+  legend { width: auto; margin: 0; padding: 0 4px; border: 0; font-size: 13px; font-weight: 600; } }
+.head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; font-weight: 600; }
+.line { display: flex; gap: 4px; align-items: flex-start; margin-bottom: 6px; }
+.line > .bare { flex: 1; min-width: 0; margin-bottom: 0; }

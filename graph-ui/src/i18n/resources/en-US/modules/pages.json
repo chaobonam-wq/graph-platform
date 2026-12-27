@@ -1,0 +1,673 @@
+{
+  "common": {
+    "add_success": "Added successfully",
+    "batch_delete": "Delete Selected",
+    "create": "Create",
+    "delete": "Delete",
+    "edit": "Edit",
+    "no": "No",
+    "operation": "Actions",
+    "refresh": "Refresh",
+    "select_at_least_one": "Please select at least one item",
+    "update_success": "Updated successfully",
+    "yes": "Yes",
+    "action": {
+      "more": "More actions",
+      "create": "Create",
+      "save": "Save",
+      "edit": "Edit",
+      "delete": "Delete",
+      "cancel": "Cancel",
+      "confirm": "Confirm",
+      "add": "Add",
+      "refresh": "Refresh",
+      "retry": "Retry",
+      "clear": "Clear",
+      "back": "Back",
+      "schema_manage": "Schema templates"
+    },
+    "label": {
+      "default": "Default",
+      "view_mode": "Card View",
+      "list_mode": "List View"
+    },
+    "verify": {
+      "yes": "Yes",
+      "no": "No"
+    },
+    "msg": {
+      "success": "Operation succeeded",
+      "delete_success": "Deleted successfully",
+      "operation_failed": "Operation failed. Check the server connection and retry.",
+      "load_failed": "Unable to load data. Check the server connection and retry.",
+      "select_one": "Please select at least one item"
+    },
+    "form": {
+      "required": "This field is required",
+      "max_48": "Max 48 characters",
+      "max_128": "Max 128 characters"
+    },
+    "drop_file": "Click to choose a file, or drop it here",
+    "chosen": {
+      "count": "{{count}} selected",
+      "working": "Working on {{count}} rows…",
+      "clear": "Clear selection",
+      "refused": "{{count}} of {{total}} rows could not be done"
+    }
+  },
+  "graphspace": {
+    "title": "Graph spaces",
+    "view_mode": "GraphSpace view",
+    "default_name": "Default GraphSpace",
+    "load": {
+      "unavailable": "Unable to load the GraphSpace list.",
+      "retry": "Retry GraphSpaces"
+    },
+    "create": "Create Graph Space",
+    "empty": "No graph spaces yet",
+    "no_matches": "No graph spaces match the current filters",
+    "search_placeholder": "Search by graph space name",
+    "delete_confirm": "Delete the space {{name}}?",
+    "delete_content": "This cannot be undone. Its graphs must be deleted first.",
+    "col": {
+      "name": "Name",
+      "auth": "Authentication",
+      "description": "Description",
+      "operation": "Actions"
+    },
+    "auth_yes": "Yes",
+    "auth_no": "No",
+    "form": {
+      "title_edit": "Edit Graph Space",
+      "title_create": "Create Graph Space",
+      "id": "Technical name",
+      "name": "Space name",
+      "max_graph": "Max Graphs",
+      "description": "Description",
+      "description_placeholder": "Graph space description (optional)",
+      "max_graph_placeholder": "e.g. 100",
+      "id_placeholder": "For example: demo_space (globally unique)",
+      "name_placeholder": "For example: Sales department",
+      "id_help": "The GraphSpace name is globally unique, is used in URLs, APIs, and authorization, and cannot be changed after creation. Example: demo_space",
+      "name_help": "The name people see",
+      "max_graph_help": "The maximum number of graphs allowed in this GraphSpace. Defaults to 100",
+      "id_rule": "Start with a letter, lowercase letters/digits/underscore, max 48 chars",
+      "name_rule": "Start with a letter or Chinese character; common symbols are allowed; max 48 characters"
+    },
+    "card": {
+      "enter": "Enter Graph Space",
+      "vertex": "Vertices",
+      "edge": "Edges",
+      "daily_update": "Updated daily",
+      "daily_snapshot": "Daily snapshot · {{date}}",
+      "statistic_help": "Vertex and edge statistics help",
+      "last_update": "Last updated: {{date}}",
+      "graph_id": "Technical name: {{name}}",
+      "auth_label": "Auth: ",
+      "max_graph": "Max Graphs: ",
+      "set_default": "Default Space",
+      "created": "created"
+    },
+    "about": "A graph space is a separate group of graphs with its own members, for example one per department. If you work alone, the default space is enough."
+  },
+  "graph": {
+    "title": "Graphs",
+    "view_mode": "Graph list view",
+    "create": "New Graph",
+    "server_upgrade_hint": "This Server version is too old for some features. Please upgrade to the latest version",
+    "search_placeholder": "Search by graph name",
+    "unavailable": "Graphs are unavailable. Check the server connection and retry.",
+    "set_default_confirm": "Make “{{graph}}” the default graph?",
+    "set_default": {
+      "setting": "Setting default graph...",
+      "success": "Default graph updated"
+    },
+    "delete_confirm": {
+      "title": "Delete the graph “{{graph}}”?",
+      "irreversible": "All of its data, structure, documents and saved queries will be lost. This cannot be undone.",
+      "success": "Graph deleted"
+    },
+    "clear_confirm": {
+      "title": "Delete all data of the graph?",
+      "graphspace": "GraphSpace: {{graphspace}}",
+      "graph": "Graph: {{graph}}",
+      "scope": "Deletion scope: graph schema and data. Back up both before clearing.",
+      "irreversible": "This operation is irreversible.",
+      "input_label": "Type “{{graph}}” to confirm",
+      "input_placeholder": "Graph name",
+      "confirm": "Clear graph",
+      "cancel": "Cancel",
+      "request_failed": "Clear failed"
+    },
+    "col": {
+      "name": "Graph Name",
+      "creator": "Creator",
+      "create_time": "Created At",
+      "operation": "Actions",
+      "elements": "Vertices / Edges"
+    },
+    "menu": {
+      "meta_config": "Schema Config",
+      "clear_graph": "Delete all data and structure",
+      "set_default": "Set as default",
+      "view_schema": "Structure as commands",
+      "load_kieu_sample": "The Tale of Kieu",
+      "load_phan_mem_sample": "People and software",
+      "load_phim_sample": "Movies",
+      "clone": "Copy the structure to a new graph",
+      "more": "More",
+      "delete": "Delete graph",
+      "schema": "Structure",
+      "rename": "Rename",
+      "load_sample": "Load sample data"
+    },
+    "sample": {
+      "kieu_title": "Load the Tale of Kieu example?",
+      "kieu_description": "Target graph: {{graph}}. Adds the characters, places and relationships of the Tale of Kieu. It only adds what is missing and never clears or updates existing data, so it is safe to run again. Prefer an empty graph.",
+      "phan_mem_title": "Build the People & Software demo graph?",
+      "phan_mem_description": "Target graph: {{graph}}. Adds programmers, the software they wrote and who knows whom. It only adds what is missing and never clears or updates existing data, so it is safe to run again.",
+      "phim_title": "Load the Rank movie example?",
+      "phim_description": "Target graph: {{graph}}. Adds viewers, movies and likes, useful for trying recommendations. It only adds what is missing and never clears or updates existing data, so it is safe to run again.",
+      "confirm": "Load example",
+      "loading": "Loading example...",
+      "success": "Example ready: {{vertices}} vertices and {{edges}} edges",
+      "failed": "Example import failed. Existing data was not cleared; review the conflict and retry."
+    },
+    "schema_view": {
+      "export": "Export Groovy Schema",
+      "load_failed": "Schema could not be loaded. Check the Server connection and retry.",
+      "retry": "Retry schema",
+      "export_failed": "Schema export failed. Retry when the Server is available."
+    },
+    "form": {
+      "title_create": "New Graph",
+      "title_edit": "Edit Graph",
+      "name": "Technical name",
+      "name_placeholder": "For example: movie_graph",
+      "name_help": "Filled in for you. It appears in addresses and queries and cannot be changed later. Lowercase letters, digits and underscores only.",
+      "nickname": "Graph name",
+      "nickname_placeholder": "For example: Movie recommendations",
+      "nickname_help": "The name people see, up to 48 characters. You can change it any time.",
+      "schema": "Structure template",
+      "sample_kieu": "The Tale of Kieu",
+      "sample_phim": "Tiny Movie Rank Demo",
+      "sample_phan_mem": "People & Software Demo Graph",
+      "sample_none": "No example data",
+      "schema_placeholder": "Choose a template (optional)",
+      "schema_load_failed": "Schema templates could not be loaded.",
+      "schema_retry": "Retry templates",
+      "schema_optional_hint": "Optional. Without a template the graph starts empty.",
+      "sample": "Start with example data?",
+      "sample_hint": "Good for a first look. Leave it out if you will import your own file.",
+      "sample_apply_failed": "The graph was created, but the example import failed. Retry it from the graph menu.",
+      "schema_create": "Create a Graph Schema",
+      "schema_create_failed": "The built-in Graph Schema could not be created. Check the template list and retry.",
+      "schema_apply_failed": "The graph was created, but its built-in Schema could not be applied. Retry from Metadata.",
+      "schema_verify_failed": "The existing built-in Graph Schema could not be verified. Retry after the template service recovers.",
+      "schema_conflict": "The existing {{name}} template differs from the built-in template. Rename it or use another template.",
+      "create_success": "Graph created",
+      "update_success": "Graph updated",
+      "name_fixed": "Appears in addresses and queries. It cannot be changed."
+    },
+    "clone": {
+      "unavailable": "Clone is unavailable because the connected Server does not expose a compatible clone API.",
+      "title": "Copy the structure to a new graph",
+      "success": "Structure copied to the new graph",
+      "schema_only": "Copies the whole structure to a new graph in the same space. Vertices and edges are not copied.",
+      "failed": "Copying failed. The new graph may have been created; check it before retrying.",
+      "name": "Cloned Graph Name",
+      "name_duplicate": "Use a graph name not already present in the destination GraphSpace",
+      "nickname_label": "Cloned Graph Display Name",
+      "nickname": "{{nickname}} Copy"
+    },
+    "detail": {
+      "title": "Detail",
+      "last_update": "Last Updated: ",
+      "statistics_unavailable": "Statistics are unavailable. Retry later.",
+      "unavailable": "Graph details are unavailable. Check the server and retry.",
+      "journey": "Graph understanding navigation",
+      "overview": "Overview",
+      "schema": "Schema",
+      "query": "Query this graph",
+      "data_status": "Data status",
+      "available": "Available",
+      "partial": "Partial",
+      "loading": "Loading statistics",
+      "retry_page": "Retry graph details",
+      "back_to_graphs": "Back to graphs",
+      "retry_statistics": "Retry statistics",
+      "vertex_total": "Total vertices",
+      "edge_total": "Total edges",
+      "vertex_type": "Vertex type",
+      "edge_type": "Edge type",
+      "count": "Count",
+      "empty_title": "This graph is empty",
+      "empty_description": "Choose \"Add data\" and pick what fits: one Excel table, a whole set of files, a database you already have, or text. The structure is created for you.",
+      "create_schema": "Create schema",
+      "prepare_data": "Prepare data",
+      "not_collected": "Not collected",
+      "collect_statistics": "Collect statistics"
+    },
+    "card": {
+      "more_actions": "More actions for {{graph}}",
+      "storage": "Storage",
+      "schema_types": "{{vertices}} vertex types · {{edges}} edge types",
+      "element_counts": "Vertices: {{vertices}} / Edges: {{edges}}",
+      "overview": "Overview",
+      "schema_summary_hint": "Many types; open the full schema to view relationships",
+      "schema_summary_vertices": "Vertex types",
+      "schema_summary_edges": "Edge types",
+      "schema_info": "Schema Info",
+      "view_schema": "View Schema for {{graph}}",
+      "empty_schema": "No schema yet",
+      "empty_schema_help": "Import a file, load example data, or define the structure yourself",
+      "open_schema": "Create schema",
+      "query_graph": "Query graph",
+      "schema_loading": "Loading schema",
+      "schema_unavailable": "Schema preview is unavailable",
+      "collect_counts": "Collect vertex and edge counts",
+      "created": "Created {{date}}",
+      "explore": "See the data",
+      "counts_exact": "Every vertex and edge was counted. Click to count again.",
+      "counts_limited": "Counting stops at {{limit}}, so the real numbers can be larger.",
+      "counts_estimated": "A quick estimate for a large graph. Click to count."
+    },
+    "empty": {
+      "description": "This GraphSpace is ready but has no graphs yet. Create the first graph to model, import, and query data",
+      "read_only_description": "This GraphSpace has no graphs available to this read-only account",
+      "create": "Create first graph",
+      "demo_prerequisite": "After creating a graph, select it and use Data Import to build a quick Demo dataset.",
+      "filtered_description": "No graphs match the current date or name filters",
+      "clear_filters": "Clear filters"
+    },
+    "created_on": "Created on",
+    "set_default_note": "The default graph is selected automatically for people who have not chosen one yet."
+  },
+  "account": {
+    "create": "Create Account"
+  },
+  "my": {
+    "session": {
+      "title": "Login timeout",
+      "description": "Idle sessions sign out; signing in again restores the default",
+      "unit": "Time unit",
+      "unitHours": "Hours",
+      "unitDays": "Days",
+      "rangeDays": "Allowed: {{min}}–{{max}} days",
+      "saved": "Session timeout updated",
+      "unavailable": "Unable to load the session timeout.",
+      "range": "Allowed: {{min}}–{{max}} hours",
+      "deploymentOnly": "The deployment controls the current timeout",
+      "help": "Timeout help",
+      "deploymentValue": "Deployment value",
+      "timeout": "Idle timeout",
+      "unitMinutes": "Minutes",
+      "rangeMinutes": "Allowed: {{min}}–{{max}} minutes"
+    },
+    "empty_value": "No information",
+    "level": {
+      "ADMIN": "Administrator",
+      "SPACEADMIN": "Space Administrator",
+      "USER": "User"
+    },
+    "title": "My Profile",
+    "edit_profile_title": "Edit Profile",
+    "load": {
+      "unavailable": "Unable to load your profile.",
+      "retry": "Retry profile"
+    },
+    "col": {
+      "id": "Account ID",
+      "name": "Account Name",
+      "remark": "Remark",
+      "create_time": "Created At"
+    },
+    "edit": {
+      "title": "Change Password",
+      "old_password": "Old Password",
+      "new_password": "New Password",
+      "confirm_password": "Confirm Password",
+      "old_password_placeholder": "Enter old password",
+      "new_password_placeholder": "Enter new password",
+      "confirm_password_placeholder": "Enter new password again",
+      "password_mismatch": "Passwords do not match",
+      "password_changed_relogin": "Password changed successfully. Please sign in again.",
+      "account_name_rule": "Use 1–16 characters without spaces; letters, numbers, Chinese/CJK forms, and underscores are supported; underscores cannot be first or last"
+    }
+  },
+  "data_preparation": {
+    "journey": "Import pages",
+    "schema": "Schema templates",
+    "datasource": "Data sources",
+    "import": "Import tasks",
+    "choose_graphspace": "Choose a graph space first"
+  },
+  "task": {
+    "search_placeholder": "Search by task name",
+    "action": {
+      "delete": "Delete task"
+    },
+    "status": {
+      "pending": "Pending",
+      "running": "Running",
+      "success": "Completed",
+      "failed": "Failed",
+      "cancelling": "Cancelling",
+      "cancelled": "Cancelled",
+      "unknown": "Unknown"
+    }
+  },
+  "schema": {
+    "view_mode": "Schema view",
+    "list_failed": "Schema data could not be loaded. Check the Server connection and retry.",
+    "retry": "Retry schema data",
+    "delete_failed": "Delete failed. Check the server connection and retry.",
+    "delete_pending": "Deletion is unconfirmed; these targets remain: {{names}}. The asynchronous task may still be running or may have failed. This view checks target existence, not task status. Check Server tasks or logs and confirm the task has stopped before retrying to avoid duplicate submissions.",
+    "delete_check_status": "Check status",
+    "delete_retry": "Retry deletion",
+    "title": "Structure of the graph",
+    "identity": {
+      "graph_unavailable": "Unable to load the current graph.",
+      "graphspace_unavailable": "Unable to load the current GraphSpace.",
+      "retry": "Retry graph context",
+      "back_to_graph": "Back to graph overview"
+    },
+    "name_placeholder": "Letters, numbers, underscores, and Chinese characters are allowed",
+    "delete_irreversible": "This action cannot be undone. Please proceed with caution.",
+    "delete_task_hint": "Deleting metadata may take a while. Check Async Tasks for progress",
+    "col": {
+      "label_index": "Label Index",
+      "properties": "Properties",
+      "property_indexes": "Property Index"
+    },
+    "validation": {
+      "duplicate_index": "Index names cannot be duplicated",
+      "duplicate_property": "Properties cannot be duplicated"
+    },
+    "common": {
+      "add_success": "Added successfully",
+      "batch_delete": "Delete Selected",
+      "delete_warning": "This action cannot be undone. Please proceed with caution."
+    },
+    "options": {
+      "size_tiny": "Tiny",
+      "size_small": "Small",
+      "size_normal": "Normal",
+      "size_big": "Big",
+      "size_huge": "Huge",
+      "line_thick": "Thick",
+      "line_fine": "Fine",
+      "id_primary": "Primary Key ID",
+      "id_auto": "Automatic",
+      "id_string": "Custom String",
+      "id_number": "Custom Number",
+      "id_uuid": "Custom UUID",
+      "required": "Required",
+      "nullable": "Nullable",
+      "index_secondary": "Secondary Index",
+      "index_range": "Range Index",
+      "index_search": "Search Index",
+      "index_unique": "Unique Index",
+      "type_string": "Text (string)",
+      "type_boolean": "True or false (boolean)",
+      "type_byte": "Tiny whole number (byte)",
+      "type_int": "Whole number (int)",
+      "type_long": "Large whole number (long)",
+      "type_float": "Decimal number (float)",
+      "type_double": "Precise decimal number (double)",
+      "type_date": "Date and time (date)",
+      "type_uuid": "Unique code (uuid)",
+      "type_blob": "Binary data (blob)",
+      "many_single": "One value (single)",
+      "many_list": "Several values (list)",
+      "many_set": "Several different values (set)"
+    },
+    "tab": {
+      "property": "Property",
+      "vertex": "Vertex Type",
+      "edge": "Edge Type",
+      "vertex_index": "Vertex Index",
+      "edge_index": "Edge Index"
+    },
+    "property": {
+      "create": "Create Property",
+      "delete_confirm": "Confirm deleting this property?",
+      "in_use": "Properties {{names}} are in use and cannot be deleted.",
+      "col": {
+        "name": "Property Name",
+        "type": "Data Type",
+        "cardinality": "Cardinality",
+        "operation": "Actions"
+      },
+      "form": {
+        "name": "Property Name",
+        "type": "Data Type",
+        "cardinality": "Cardinality",
+        "name_placeholder": "e.g. created_at",
+        "name_help": "The property key used when reading or writing vertices and edges. Examples: created_at and age. It cannot be changed after creation",
+        "type_help": "How values are stored. Use TEXT for text, INT/LONG for integers, and DATE for date-time values. It must match imported data",
+        "cardinality_help": "Values allowed per element: SINGLE stores one value, LIST stores ordered values with duplicates, and SET stores unique values"
+      }
+    },
+    "vertex": {
+      "create": "Create Vertex Type",
+      "edit": "Edit Vertex Type",
+      "detail_failed": "Vertex type details could not be loaded. Retry before editing.",
+      "id": "Vertex ID",
+      "in_use": "Vertices {{names}} are in use and cannot be deleted.",
+      "select_properties_first": "Select related properties first",
+      "style": "Vertex Style: ",
+      "display_fields": "Shown name",
+      "delete_confirm": "Confirm deleting this vertex type?",
+      "col": {
+        "name": "Vertex Type Name",
+        "id_strategy": "ID Strategy",
+        "primary_keys": "Primary Keys"
+      },
+      "help": {
+        "id_strategy": "Keep “Primary Key ID” unless you have a reason to change it.",
+        "properties": "What each vertex records, such as name and age. “Required” means it can never be empty.",
+        "primary_keys": "Tells vertices apart, such as an employee code. Two vertices of this type cannot share it. Only required properties can be chosen.",
+        "display_fields": "The property used as the name in pictures and search results.",
+        "label_index": "List all vertices of this type quickly (recommended)"
+      }
+    },
+    "edge": {
+      "create": "Create Edge Type",
+      "edit": "Edit Edge Type",
+      "detail_failed": "Edge type details could not be loaded. Retry before editing.",
+      "display_fields": "Text on the edge",
+      "link_multi_times": "Allow Multiple Links",
+      "parent": "Parent Edge Type: ",
+      "select_parent": "Select parent edge",
+      "style": "Edge Style: ",
+      "delete_confirm": "Confirm deleting this edge type?",
+      "parent_hint": "Parent: {{name}}",
+      "col": {
+        "name": "Edge Type Name",
+        "type": "Edge Type",
+        "source": "From",
+        "target": "To",
+        "sort_keys": "Sort Keys"
+      },
+      "type": {
+        "normal": "Normal",
+        "parent": "Parent",
+        "sub": "Sub"
+      },
+      "form": {
+        "title_create": "Create Edge Type",
+        "arrow_style": "Edge arrow style",
+        "with_arrow": "Directed edge",
+        "without_arrow": "Undirected edge"
+      },
+      "help": {
+        "type": "Normal fits most cases. A parent groups several sub types: “family” groups “father of” and “married to”.",
+        "properties": "What each edge records, such as the start year. May be left empty.",
+        "link_multi_times": "Two vertices can be joined several times by this type, such as An sending money to Binh every month",
+        "sort_keys": "Tells those edges apart, such as the transfer date. Only required properties can be chosen.",
+        "display_fields": "What is written on the edge in pictures.",
+        "label_index": "List all edges of this type quickly (recommended)"
+      }
+    },
+    "index": {
+      "col": {
+        "name": "Index Name",
+        "type": "Index Type",
+        "fields": "Properties"
+      },
+      "about": "An index makes searching by a property fast. Add or remove indexes when you create or edit a type.",
+      "none": "No index yet"
+    },
+    "image_view": {
+      "load_failed": "Schema diagram data could not be loaded. Retry before editing.",
+      "create_from_template": "Create Schema from a Template",
+      "read_only_empty": "This graph has no Schema yet. A read-write or administrator account is required to create one.",
+      "template_description": "Choose a built-in example or a saved template from this GraphSpace and apply it to the current graph",
+      "manual_title": "Or create the Schema manually",
+      "builtin_templates": "Built-in Examples",
+      "saved_templates": "User Templates",
+      "template_select": "Select a Schema template",
+      "template_placeholder": "Select a Schema template to apply",
+      "template_picker_help": "The template is applied to this graph without deleting or replacing anything on the Schema Template Management page",
+      "no_saved_templates": "This GraphSpace has no user templates yet. Built-in examples are still available",
+      "apply_template": "Apply Template",
+      "template_apply_success": "Schema template applied",
+      "template_apply_failed": "Could not fully apply the Schema template. The Server may have created part of it; the current graph has been refreshed for review",
+      "template_load_failed": "Could not load Schema templates. Check the service and retry",
+      "retry_templates": "Retry loading templates",
+      "step_property": "Define properties",
+      "step_vertex": "Create vertex types",
+      "step_edge": "Connect them with edge types",
+      "edge_prerequisite": "Create at least one vertex type before creating an edge type.",
+      "start_description": "This graph has no schema yet. Start by defining a reusable property",
+      "start_with_property": "Create the first property",
+      "view_properties": "View Properties",
+      "hover": {
+        "vertex": "VertexLabel",
+        "edge": "EdgeLabel",
+        "properties": "Properties",
+        "primary_keys": "Primary keys",
+        "sort_keys": "Sort keys",
+        "source": "Source",
+        "target": "Target",
+        "none": "None",
+        "edit_hint": "Double-click to edit"
+      }
+    },
+    "as_picture": "As a picture",
+    "as_table": "As tables",
+    "about": "The structure says what the graph can hold. Define in this order: properties (name, age), then vertex types (person, company), then edge types (person works at company).",
+    "title_of": "Structure of {{graph}}",
+    "help": {
+      "property_indexes": "Makes searching by a property fast, for example finding people by age. Can be added later.",
+      "pick_property": "Choose a property",
+      "no_property": "No property yet. Create the properties first, then come back here."
+    }
+  },
+  "schema_template": {
+    "title": "Structure templates of {{name}}",
+    "create": "Create Schema Template",
+    "search_placeholder": "Enter a schema template name",
+    "empty": "No schema templates yet",
+    "no_matches": "No matching schema templates",
+    "clear_search": "Clear search",
+    "load_failed": "Could not load schema templates. Check the service and retry.",
+    "retry": "Retry schema templates",
+    "graphspace_failed": "Could not load graph-space details.",
+    "retry_graphspace": "Retry graph-space details",
+    "read_only": {
+      "page_title": "Structure templates of {{name}}",
+      "title": "Read-only template library",
+      "description": "You can browse built-in and saved templates here. Creating, saving, editing, and deleting templates are unavailable for this connection or account",
+      "apply_to_graph": "Apply templates to {{graph}}",
+      "choose_graph": "Choose a graph to apply a template",
+      "builtin": "Built in"
+    },
+    "delete_confirm": "Delete the template {{name}}?",
+    "delete_success": "Deleted successfully",
+    "delete_failed": "Delete failed",
+    "create_duplicate": "A schema template named {{name}} already exists. Choose another name.",
+    "create_failed": "Could not create the schema template. Review the input and retry.",
+    "update_failed": "Could not update the schema template. Review the input and retry.",
+    "create_success": "Created successfully",
+    "update_success": "Updated successfully",
+    "builtin": {
+      "quan_he": "People and their relationships",
+      "hang_hoa": "Products bought together"
+    },
+    "builtin_description": {
+      "quan_he": "A single-primary-key example with person vertices and relationship edges",
+      "hang_hoa": "A composite-primary-key example with product vertices, relationship edges, and a range index"
+    },
+    "builtin_section": {
+      "title": "Example Templates",
+      "description": "These come with the program. Click \"Use example\" to view it, change it and save your own.",
+      "unsaved": "Not saved",
+      "use": "Use example",
+      "use_named": "Use example template {{name}}",
+      "remove": "Remove example",
+      "restore": "Restore example templates",
+      "remove_named": "Remove example template {{name}}"
+    },
+    "user_section": {
+      "title": "User Templates",
+      "description": "A template lets you create several graphs with the same structure. Use it when you create a graph, or on the structure page of an empty graph. Click a row to see its content."
+    },
+    "row": {
+      "expand": "Schema content for {{name}}"
+    },
+    "action": {
+      "edit": "Edit",
+      "edit_named": "Edit user template {{name}}",
+      "create": "New template",
+      "delete": "Delete",
+      "delete_named": "Delete user template {{name}}"
+    },
+    "column": {
+      "name": "Schema Template Name",
+      "created_at": "Created At",
+      "updated_at": "Updated At",
+      "creator": "Creator",
+      "operation": "Actions"
+    },
+    "form": {
+      "name": "Template Name",
+      "name_placeholder": "For example: Movie network",
+      "name_help": "Used to find the template again. It is written without accents or spaces.",
+      "schema": "Schema Content",
+      "schema_placeholder": "For example: schema.propertyKey(\"name\").asText().ifNotExist().create()",
+      "schema_help": "Define properties, vertices, edges, then indexes. Prefer ifNotExist() so the template is safe to reuse",
+      "starting_point": "Start from",
+      "starting_point_placeholder": "A graph or an example (optional)",
+      "starting_point_help": "Fills in the name and the content below. Nothing in the graph changes.",
+      "graph_empty": "This graph has no structure yet",
+      "from_graph": "Copy from one of your graphs"
+    },
+    "delete_note": "Graphs already created from it stay as they are."
+  },
+  "not_found": {
+    "subtitle": "Page not found",
+    "home": "Return home"
+  },
+  "login": {
+    "submit": "Sign In",
+    "username": "Username",
+    "password": "Password",
+    "username_required": "Please enter your username.",
+    "password_required": "Please enter your password.",
+    "title": "Sign in",
+    "brand_label": "About Graph Platform",
+    "subtitle": "See people, things and how they are linked, in one picture",
+    "form_hint": "Use your account to explore graph visualization",
+    "connection": {
+      "unverified_title": "Server connection not yet confirmed",
+      "unverified_description": "Graph Platform could not verify Server capabilities. Check the Server connection and PD service discovery if enabled. You can still try signing in with your account",
+      "unavailable_title": "Graph Platform connection settings unavailable",
+      "unavailable_description": "Connection settings could not be loaded. Check that the Graph Platform service is available, then retry",
+      "retry": "Retry connection",
+      "auto_retry": "Graph Platform retries this connection check automatically"
+    },
+    "forgot": "Forgot your password? Ask your administrator to set a new one."
+  }
+}

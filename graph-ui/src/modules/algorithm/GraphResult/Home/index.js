@@ -1,0 +1,438 @@
+/*
+ *
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements. See the NOTICE file distributed with this
+ * work for additional information regarding copyright ownership. The ASF
+ * licenses this file to You under the Apache License, Version 2.0 (the
+ * "License"); you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+ * License for the specific language governing permissions and limitations
+ * under the License.
+ */
+
+import {useCallback, useEffect, useLayoutEffect, useState, useContext, useMemo, useRef} from 'react';
+import {useTranslation} from 'react-i18next';
+import {Empty, Space} from 'antd';
+import {Link} from 'react-router-dom';
+import GraphAnalysisContext from '../../../Context';
+import Graph from '../../../component/Graph';
+import Legend from '../../../component/Legend';
+import MiniMap from '../../../component/MiniMap';
+import GraphMenuBar from '../GraphMenuBar';
+import GraphToolBar from '../GraphToolBar';
+import Menu from '../../../component/Menu';
+import {canvasStatistics} from '../../../../utils/graph/canvasStatistics';
+import NumberCard, {visibleCount} from '../../../component/NumberCard';
+import {isKnownZeroCount} from '../../../../utils/graph/graphStatistics';
+import EditElement from '../../../component/EditElement';
+import Search from '../../../component/Search';
+import SettingConfigPanel from '../../../component/SettingConfigPanel';
+import LayoutConfigPanel from '../../../component/layoutConfigPanel/Home';
+import PanelControlButton from '../../../component/ClosePanelButton';
+import CanvasHint from '../../../component/CanvasHint';
+import DynamicAddNode from '../../../component/DynamicAddNode';
+import DynamicAddEdge from '../../../component/DynamicAddEdge';
+import StatisticPanel from '../../../component/StatisticsPanel/Home';
+import Scores from '../Scores';
+import GraphStatusView from '../../../component/GraphStatusView';
+import Canvas3D from '../../../component/Canvas3D';
+import {GRAPH_STATUS, PANEL_TYPE, GRAPH_RENDER_MODE} from '../../../../utils/config/constants';
+import c from './index.module.scss';
+import _ from 'lodash';
+import {USER_CHANGE_EVENT} from '../../../../utils/auth/user';
+
+import {useAnalysisGraph} from '../../../component/Graph/useAnalysisGraph';
+import {toCanvas3DData, toElementDetails} from '../../../../utils/graph/analysisGraphData';
+const EMPTY_DATA = {vertices: [], edges: []};
+
+const GraphResult = props => {
+    const {t} = useTranslation();
+    const {
+        data = EMPTY_DATA,
+        metaData,
+        options,
+        queryStatus,
+        queryMessage,
+        resetGraphStatus,
+        panelType,
+        updatePanelType,
+        graphNums,
+        onRefreshGraphNums,
+        graphRenderMode,
+        onGraphRenderModeChange,
+    } = props;
+    const {STANDBY, LOADING, SUCCESS, FAILED, UPLOAD_FAILED} = GRAPH_STATUS;
+    const {CLOSED, LAYOUT, SETTING, STATISTICS} = PANEL_TYPE;
+    const {CANVAS2D} = GRAPH_RENDER_MODE;
+
+
+    const graphSpaceInfo = useContext(GraphAnalysisContext);
+    const {controller, graphData, currentRawData, clearGraph, styleConfigData, initialData, datasetKey, scopeKey, labelFields, layout, layoutSettings, defaultLayout, onReady: onGraphReady,
+        changeStyles: handleGraphStyleChange, changeLayout: handleLayoutChange,
+        changeSettings: handleSettingChange, exportPng: handleExportPng,
+        editElement: onEditElementChange, expand: getExpandInfo, filter: handleFilterChange, addElements}
+        = useAnalysisGraph({data, metaData, graphSpaceInfo, queryStatus, options});
+    const data3D = useMemo(() => graphRenderMode === CANVAS2D ? null : toCanvas3DData(graphData, metaData),
+        [CANVAS2D, graphData, graphRenderMode, metaData]);
+    const handleClickGraphElement = useCallback(event => {
+        setEditElementInfo(toElementDetails(event, metaData));
+        setShowEditElement(true);
+    }, [metaData]);
+
+    const {edgeMeta, vertexMeta} = metaData || {};
+    const hasGraphData = Number(graphNums?.vertexCount) > 0
+        || Number(graphNums?.edgeCount) > 0;
+    const hasKnownEmptyCounts = isKnownZeroCount(graphNums?.vertexCount, graphNums)
+        && isKnownZeroCount(graphNums?.edgeCount, graphNums);
+    const hasKnownEmptySchema = Array.isArray(vertexMeta) && Array.isArray(edgeMeta)
+        && vertexMeta.length === 0 && edgeMeta.length === 0;
+    const isEmptyGraph = !hasGraphData && (hasKnownEmptyCounts || hasKnownEmptySchema);
+    const [showAddNodeDrawer, setShowAddNodeDrawer] = useState(false);
+    const [showAddEdgeDrawer, setShowAddEdgeDrawer] = useState(false);
+    const addEdgeData = useMemo(() => showAddEdgeDrawer && graphRenderMode === CANVAS2D
+        ? {vertices: graphData.nodes.map(node => node.data.raw)} : null,
+    [CANVAS2D, graphData, graphRenderMode, showAddEdgeDrawer]);
+    const [isClickNew, setIsClickNew] = useState(false);
+    const [searchVisible, setSearchVisible] = useState(false);
+    const [searchVertex, setSearchVertex] = useState({});
+    const [addEdgeDrawerInfo, setAddEdgeDrawerInfo]  = useState({});
+    const [isOutEdge, setOutEdge] = useState(false);
+    const [showEditElement, setShowEditElement] = useState(false);
+    const [editElementInfo, setEditElementInfo] = useState();
+    const shownVertices = useMemo(() => (showEditElement ? graphData.nodes.map(node => node.data.raw) : []), [graphData, showEditElement]);
+    const showCanvasInfo =  (_.size(data.vertices) !== 0 || _.size(data.edges) !== 0) && queryStatus === SUCCESS;
+
+    const resetTargetDrawers = useCallback(() => {
+        setShowEditElement(false);
+        setEditElementInfo();
+        setShowAddNodeDrawer(false);
+        setShowAddEdgeDrawer(false);
+        setAddEdgeDrawerInfo({});
+        setIsClickNew(false);
+        setOutEdge(false);
+        setSearchVisible(false);
+        setSearchVertex({});
+    }, []);
+    useLayoutEffect(() => {
+        resetTargetDrawers();
+    }, [graphSpaceInfo.graphSpace, graphSpaceInfo.graph, resetTargetDrawers]);
+    useEffect(() => {
+        window.addEventListener(USER_CHANGE_EVENT, resetTargetDrawers);
+        return () => window.removeEventListener(USER_CHANGE_EVENT, resetTargetDrawers);
+    }, [resetTargetDrawers]);
+
+    const layoutPanelRef = useRef(null);
+    const handleQuickLayoutChange = useCallback(selection => {
+        layoutPanelRef.current?.cancel();
+        handleLayoutChange(selection);
+    }, [handleLayoutChange]);
+    const handleUpdatePanel = useCallback(type => {
+        if (panelType === LAYOUT) layoutPanelRef.current?.flush();
+        updatePanelType(type);
+    }, [LAYOUT, panelType, updatePanelType]);
+
+    const handleUpdateStatus = useCallback(
+        (status, message, result) => {
+            resetGraphStatus && resetGraphStatus(status, message, result);
+        },
+        [resetGraphStatus]
+    );
+
+    const handleTogglePanel = useCallback(
+        type => {
+            handleUpdatePanel(panelType === type ? CLOSED : type);
+        }, [CLOSED, handleUpdatePanel, panelType]
+    );
+
+    const handleClickNewAddNode = useCallback(
+        () => {
+            setShowAddNodeDrawer(true);
+        }, []
+    );
+
+    const handleClickNewAddEdge = useCallback(
+        isOut => {
+            setIsClickNew(true);
+            setShowAddEdgeDrawer(true);
+            setOutEdge(isOut);
+        }, []
+    );
+
+    const handledbClickNode = useCallback(event => {
+        if (event.kind === 'node') return getExpandInfo({vertex_id: event.data.raw.id, vertex_label: event.data.raw.label});
+    }, [getExpandInfo]);
+
+    const handleAddElements = useCallback(async raw => {
+        // The drawer has already saved on the server. Counts refresh even if
+        // canvas application fails. The parent marks unavailable counts;
+        // refresh failures must not change the write/apply outcome.
+        void Promise.resolve().then(() => onRefreshGraphNums?.()).catch(() => {});
+        const result = await addElements(raw);
+        return result ?? {status: 'disposed'};
+    }, [addElements, onRefreshGraphNums]);
+
+    const closeAddNodeDrawer = useCallback(
+        () => {
+            setShowAddNodeDrawer(false);
+        }, []
+    );
+
+    const closeAddEdgeDrawer = useCallback(
+        () => {
+            setShowAddEdgeDrawer(false);
+        }, []
+    );
+
+    const handleClosePanel = useCallback(
+        () => {
+            handleUpdatePanel(CLOSED);
+        },
+        [CLOSED, handleUpdatePanel]
+    );
+
+    const handleClearGraph = useCallback(
+        () => {
+            layoutPanelRef.current?.cancel();
+            resetGraphStatus && resetGraphStatus(STANDBY, undefined, {});
+            updatePanelType(CLOSED);
+        },
+        [CLOSED, STANDBY, resetGraphStatus, updatePanelType]
+    );
+
+    const handleClickAddNode = useCallback(() => {
+        setShowAddNodeDrawer(true);
+    }, []);
+
+    const handleClickAddEdge = useCallback(
+        (info, isOutEdge) => {
+            setIsClickNew(false);
+            setShowAddEdgeDrawer(true);
+            setAddEdgeDrawerInfo(info);
+            setOutEdge(isOutEdge);
+        },
+        []
+    );
+
+    const handleClickMenuExpand = useCallback(params => getExpandInfo(params), [getExpandInfo]);
+
+    const handleSearch = useCallback(
+        vertex => {
+            setSearchVisible(true);
+            setSearchVertex(vertex);
+        },
+        []
+    );
+
+    const onCloseEditElement = useCallback(
+        () => {
+            setShowEditElement(false);
+        }, []
+    );
+
+    const handleCloseSearch = useCallback(
+        () => {
+            setSearchVisible(false);
+        }, []
+    );
+
+    const handleChangeSearch = useCallback(params => {
+        getExpandInfo(params);
+        handleCloseSearch();
+    }, [getExpandInfo, handleCloseSearch]);
+    const renderCanvas2D = () => (
+        <Graph
+            clearGraph={clearGraph}
+            key={scopeKey}
+            data={initialData}
+            datasetKey={datasetKey}
+            layout={layout}
+            onReady={onGraphReady}
+            onClick={handleClickGraphElement}
+            onDoubleClick={handledbClickNode}
+        >
+            <MiniMap />
+            <GraphToolBar
+                handleClearGraph={handleClearGraph}
+                panelType={panelType}
+                updatePanelType={handleUpdatePanel}
+            />
+            <Menu
+                onClickAddNode={handleClickAddNode}
+                onClickAddEdge={handleClickAddEdge}
+                onClickExpand={handleClickMenuExpand}
+                onClickSearch={handleSearch}
+            />
+            <Legend />
+            <CanvasHint />
+            <DynamicAddNode
+                open={showAddNodeDrawer}
+                onOK={handleAddElements}
+                onCancel={closeAddNodeDrawer}
+                drawerInfo={vertexMeta}
+            />
+            <DynamicAddEdge
+                open={showAddEdgeDrawer}
+                onCancel={closeAddEdgeDrawer}
+                onOk={handleAddElements}
+                graphData={addEdgeData}
+                drawerInfo={addEdgeDrawerInfo}
+                isClickNew={isClickNew}
+                isOutEdge={isOutEdge}
+                vertexMeta={vertexMeta}
+                edgeMeta={edgeMeta}
+            />
+            <PanelControlButton show={panelType !== CLOSED} onClick={handleClosePanel} />
+            <LayoutConfigPanel
+                ref={layoutPanelRef}
+                layout={layoutSettings}
+                data={graphData}
+                onChange={handleLayoutChange}
+                open={panelType === LAYOUT}
+            />
+            <SettingConfigPanel
+                key={datasetKey}
+                selectedFields={labelFields}
+                data={graphData}
+                metaData={metaData}
+                onChange={handleSettingChange}
+                open={panelType === SETTING}
+            />
+            <EditElement
+                show={showEditElement}
+                cancel={onCloseEditElement}
+                drawerInfo={editElementInfo}
+                vertexMeta={vertexMeta}
+                vertices={shownVertices}
+                edgeMeta={edgeMeta}
+                onChange={onEditElementChange}
+            />
+            <Search
+                open={searchVisible}
+                onClose={handleCloseSearch}
+                onChange={handleChangeSearch}
+                {...searchVertex}
+            />
+            <StatisticPanel
+                open={panelType === STATISTICS}
+                graphDataNums={{nodesNum: graphData.nodes.length, edgesNum: graphData.edges.length}}
+                statistics={panelType === STATISTICS ? canvasStatistics(graphData) : undefined}
+            />
+        </Graph>
+    );
+
+    const renderCanvas3D = () => (
+        <Canvas3D data={data3D} onExit={() => handleSwitchRenderMode(CANVAS2D)} />
+    );
+
+    const statusMessage = useMemo(() => ({
+        [STANDBY]: t('analysis.query_result.no_data'),
+        [LOADING]: t('analysis.query_result.loading'),
+        [FAILED]: queryMessage || t('analysis.query_result.run_failed'),
+        [UPLOAD_FAILED]: queryMessage || t('analysis.query_result.import_failed'),
+    }), [LOADING, FAILED, STANDBY, UPLOAD_FAILED, queryMessage, t]);
+
+    const showDefaultGuide = queryStatus === STANDBY && _.isEmpty(data.vertices) && _.isEmpty(data.edges)
+        && graphData.nodes.length + graphData.edges.length === 0;
+    const {graphSpace, graph} = graphSpaceInfo;
+
+    const renderMainContent = () => {
+        if (showDefaultGuide) {
+            return (
+                <Empty
+                    className={c.emptyGraph}
+                    description={(
+                        <div className={c.canvasGuide}>
+                            <p>{t('analysis.algorithm.oltp.guide')}</p>
+                            {isEmptyGraph && <>
+                                <strong>{t('analysis.algorithm.empty_graph_title')}</strong>
+                                <p>{t('analysis.algorithm.empty_graph_description')}</p>
+                            </>}
+                        </div>
+                    )}
+                >
+                    {isEmptyGraph && <Space wrap>
+                        <Link to={`/graphspace/${graphSpace}/graph/${graph}/meta`}>
+                            {t('analysis.algorithm.create_schema')}
+                        </Link>
+                        <Link to='/source'>
+                            {t('analysis.algorithm.prepare_data')}
+                        </Link>
+                    </Space>}
+                </Empty>
+            );
+        }
+        if (queryStatus === LOADING && graphData.nodes.length + graphData.edges.length > 0) {
+            return graphRenderMode === CANVAS2D ? renderCanvas2D() : renderCanvas3D();
+        }
+        if (queryStatus === SUCCESS) {
+            if (!showCanvasInfo) {
+                return (
+                    <GraphStatusView
+                        status={SUCCESS}
+                        message={t('analysis.algorithm.result.no_graph_result')}
+                    />
+                );
+            }
+            return graphRenderMode === CANVAS2D ? renderCanvas2D() : renderCanvas3D();
+        }
+        return <GraphStatusView status={queryStatus} message={statusMessage[queryStatus]} />;
+    };
+
+    const handleSwitchRenderMode = useCallback(
+        value => {
+            layoutPanelRef.current?.cancel();
+            onGraphRenderModeChange(value);
+            updatePanelType(CLOSED);
+        },
+        [CLOSED, onGraphRenderModeChange, updatePanelType]
+    );
+
+    return (
+        <div className={c.graphResult}>
+            <GraphMenuBar
+                layout={layoutSettings}
+                defaultLayout={defaultLayout}
+                startId={options?.startId}
+                layoutReady={controller?.getSnapshot().status === 'ready'}
+                handleQuickLayoutChange={handleQuickLayoutChange}
+                styleConfigData={styleConfigData}
+                graphData={graphData}
+                exportData={currentRawData}
+                handleImportData={handleUpdateStatus}
+                handleExportPng={handleExportPng}
+                handleGraphStyleChange={handleGraphStyleChange}
+                handleFilterChange={handleFilterChange}
+                handleTogglePanel={handleTogglePanel}
+                handleClickNewAddNode={handleClickNewAddNode}
+                handleClickNewAddEdge={handleClickNewAddEdge}
+                showCanvasInfo={showCanvasInfo}
+                graphRenderMode={graphRenderMode}
+                onRenderModeChange={handleSwitchRenderMode}
+            />
+            <div style={{'--panel-width': panelType === CLOSED ? '0px' : '250px'}}>
+                {renderMainContent()}
+                {showCanvasInfo && <Scores result={options?.result} nodes={graphData.nodes} night={graphRenderMode !== CANVAS2D} />}
+            </div>
+            <NumberCard
+                hasPadding={panelType !== CLOSED}
+                night={graphRenderMode !== CANVAS2D && showCanvasInfo}
+                data={{
+                    currentGraphNodesNum: visibleCount(graphData.nodes),
+                    currentGraphEdgesNum: visibleCount(graphData.edges),
+                    allGraphNodesNum: graphNums?.vertexCount,
+                    allGraphEdgesNum: graphNums?.edgeCount,
+                    approximate: graphNums?.approximate,
+                    scan_limit: graphNums?.scan_limit,
+                }}
+            />
+        </div>
+    );
+};
+
+export default GraphResult;

@@ -1,0 +1,94 @@
+{
+  "home": {
+    "my": "My Profile",
+    "title": "What are you looking for?",
+    "find": "Find",
+    "searching_in": "Searching in the graph “{{graph}}”. Choose another one at the top of the page.",
+    "actions": {
+      "title": "What you can do",
+      "explore": {
+        "title": "Find data",
+        "about": "Type a name, see its details and what it is connected to"
+      },
+      "ask": {
+        "title": "Ask in words",
+        "about": "Ask in plain words, AI answers from your data"
+      },
+      "add": {
+        "title": "Add data",
+        "about": "Bring in Excel or CSV files, or a whole database"
+      },
+      "graphs": {
+        "title": "Manage graphs",
+        "about": "Create a graph, try sample data, change its structure",
+        "about_looking": "See the graphs you may use and their structure"
+      },
+      "analyse": {
+        "title": "Find hidden links",
+        "about": "The path between two people, close groups, who matters most"
+      },
+      "guide": {
+        "title": "User guide",
+        "about": "Step by step, with pictures"
+      }
+    },
+    "graphs": {
+      "title": "Your graphs",
+      "current": "In use",
+      "uncounted": "Not counted yet",
+      "count": "{{vertices}} objects, {{edges}} relations",
+      "open": "See data",
+      "ask": "Ask",
+      "none": "You have no graph yet",
+      "create": "Create the first graph",
+      "all": "See all {{count}} graphs"
+    },
+    "what": {
+      "title": "What is a graph?",
+      "vertex": "A vertex is one object: a person, a company, a product. It has details such as a name or an age.",
+      "edge": "An edge is a relation between two objects: this person works at that company.",
+      "schema": "The structure (schema) says which kinds of vertices and edges the graph may contain.",
+      "example": "Example: Binh works at Sao Mai",
+      "relation": "works at",
+      "person": "Binh (person)",
+      "company": "Sao Mai (company)"
+    },
+    "hello": "Hello {{name}}, what are you looking for?",
+    "try": "Try asking:",
+    "recent": "Recently viewed"
+  },
+  "shell": {
+    "area": {
+      "find": "Look up",
+      "data": "Data",
+      "analysis": "Analysis",
+      "admin": "Administration"
+    },
+    "areas": "Areas of work",
+    "fold": "Fold menu",
+    "graph": "Graph in use",
+    "about": {
+      "navigation": "Search, ask, recent",
+      "explore": "Profiles and relations",
+      "ask": "Ask AI in plain words",
+      "graphspace": "Create, edit, view",
+      "task": "Excel, CSV, database",
+      "source": "Files and connections",
+      "schema": "Reuse for new graphs",
+      "documents": "For AI to read and quote",
+      "proposals": "AI reads text, you approve",
+      "gremlin": "Ask in words or write Cypher",
+      "algorithms": "Paths, groups, rankings",
+      "asyncTasks": "Follow long work",
+      "operations": "Server, backups, audit log",
+      "account": "Who may do what",
+      "ai-settings": "Who answers"
+    },
+    "find": {
+      "placeholder": "Type a name to find, or a question to ask",
+      "ask": "Ask AI: “{{text}}”",
+      "all": "All results for “{{text}}”",
+      "ask_button": "Ask AI"
+    }
+  }
+}
