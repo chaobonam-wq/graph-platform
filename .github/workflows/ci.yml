@@ -45,7 +45,7 @@ jobs:
           } >> "$GITHUB_ENV"
       - run: mvn -B verify
         working-directory: graph-server
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: server-${{ matrix.database }}
